@@ -16,6 +16,7 @@
         "themeDark": "Passer en mode sombre",
         "userMenu": "Menu utilisateur : {name}",
         "administration": "Administration",
+        "cms": "Contenu du site",
         "changePassword": "Changer le mot de passe",
         "changeEmail": "Changer l'e-mail",
         "changeName": "Changer le nom",

@@ -2,7 +2,6 @@
     color-scheme: light;
 }
 
-// Class applied by the theme store; html keeps the selector specific enough to win over PrimeVue's :root tokens.
 html.dark-mode {
     color-scheme: dark;
 
@@ -27,6 +26,7 @@ html.dark-mode {
 body {
     margin: 0;
     padding: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background: var(--p-surface-0, #fff);
     color: var(--p-text-color, #18181b);
 }

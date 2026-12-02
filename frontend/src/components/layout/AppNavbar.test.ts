@@ -3,6 +3,7 @@ import { shallowMount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import AppNavbar from './AppNavbar.vue'
+import { useAuthStore } from '@/features/auth/stores/auth'
 import { i18n } from '@/i18n'
 import { useLocaleStore } from '@/stores/locale'
 import { useThemeStore } from '@/stores/theme'
@@ -36,10 +37,27 @@ describe('AppNavbar', () => {
         setActivePinia(createPinia())
     })
 
-    it('renders the brand and the navigation links', async () => {
+    it('renders the brand and the public navigation links', async () => {
         const wrapper = await mountNavbar()
         expect(wrapper.text()).toContain('DEFAULT_WEB')
         expect(wrapper.text()).toContain('Home')
+        expect(wrapper.text()).not.toContain('Users')
+    })
+
+    it('shows the CMS and users links to administrators', async () => {
+        useAuthStore().user = {
+            id: 'u-admin',
+            name: 'Admin',
+            email: 'admin@example.com',
+            verified: true,
+            role: 'admin',
+            blocked: false,
+            created: '2026-01-01T00:00:00.000Z',
+            updated: '2026-01-01T00:00:00.000Z',
+            lastLogin: '',
+        }
+        const wrapper = await mountNavbar()
+        expect(wrapper.text()).toContain('Site content')
         expect(wrapper.text()).toContain('Users')
     })
 

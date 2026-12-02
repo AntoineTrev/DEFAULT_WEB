@@ -3,8 +3,9 @@ import { routes } from 'vue-router/auto-routes'
 import { useAuthStore } from '@/features/auth/stores/auth'
 import { pb } from '@/services/pocketbase'
 
-const PUBLIC_PATHS = new Set(['/login', '/register'])
-const ADMIN_PATHS = new Set(['/users'])
+const PUBLIC_PATHS = new Set(['/', '/login', '/register'])
+const GUEST_ONLY_PATHS = new Set(['/login', '/register'])
+const ADMIN_PATHS = new Set(['/users', '/admin'])
 
 export const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
@@ -31,7 +32,7 @@ router.beforeEach(async to => {
     if (requiresAdmin && auth.user?.role !== 'admin') {
         return { path: '/' }
     }
-    if (isPublic && auth.isAuthenticated) {
+    if (isPublic && GUEST_ONLY_PATHS.has(to.path) && auth.isAuthenticated) {
         return { path: '/' }
     }
     return true

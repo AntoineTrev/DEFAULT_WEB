@@ -16,6 +16,7 @@
         "themeDark": "Switch to dark mode",
         "userMenu": "User menu: {name}",
         "administration": "Administration",
+        "cms": "Site content",
         "changePassword": "Change password",
         "changeEmail": "Change email",
         "changeName": "Change name",

@@ -24,27 +24,42 @@ const releaseModal = ref<InstanceType<typeof ReleaseNotesModal>>()
 const displayName = computed(() => auth.user?.name ?? '')
 const isDark = computed(() => themeStore.theme === DARK_THEME)
 const isLoginPage = computed(() => route.path === '/login')
+const isAdmin = computed(() => auth.user?.role === 'admin')
 
-const menuItems = computed<MenuItem[]>(() => [
-    { label: t('nav.users'), icon: 'pi pi-users', command: () => router.push({ path: '/users' }) },
-    {
-        label: t('nav.changePassword'),
-        icon: 'pi pi-key',
-        command: () => router.push({ path: '/settings/password' }),
-    },
-    {
-        label: t('nav.changeEmail'),
-        icon: 'pi pi-envelope',
-        command: () => router.push({ path: '/settings/email' }),
-    },
-    {
-        label: t('nav.changeName'),
-        icon: 'pi pi-user-edit',
-        command: () => router.push({ path: '/settings/username' }),
-    },
-    { separator: true },
-    { label: t('nav.logout'), icon: 'pi pi-sign-out', command: logout },
-])
+const menuItems = computed<MenuItem[]>(() => {
+    const items: MenuItem[] = []
+    if (isAdmin.value) {
+        items.push(
+            {
+                label: t('nav.cms'),
+                icon: 'pi pi-file-edit',
+                command: () => router.push({ path: '/admin' }),
+            },
+            { label: t('nav.users'), icon: 'pi pi-users', command: () => router.push({ path: '/users' }) },
+            { separator: true },
+        )
+    }
+    items.push(
+        {
+            label: t('nav.changePassword'),
+            icon: 'pi pi-key',
+            command: () => router.push({ path: '/settings/password' }),
+        },
+        {
+            label: t('nav.changeEmail'),
+            icon: 'pi pi-envelope',
+            command: () => router.push({ path: '/settings/email' }),
+        },
+        {
+            label: t('nav.changeName'),
+            icon: 'pi pi-user-edit',
+            command: () => router.push({ path: '/settings/username' }),
+        },
+        { separator: true },
+        { label: t('nav.logout'), icon: 'pi pi-sign-out', command: logout },
+    )
+    return items
+})
 
 function toggleMenu(event: Event): void {
     menu.value?.toggle(event)
@@ -78,6 +93,13 @@ function logout(): void {
                     {{ t('nav.home') }}
                 </RouterLink>
                 <RouterLink
+                    v-if="isAdmin"
+                    to="/admin"
+                    class="app-navbar__link hidden md:inline-flex">
+                    {{ t('nav.cms') }}
+                </RouterLink>
+                <RouterLink
+                    v-if="isAdmin"
                     to="/users"
                     class="app-navbar__link hidden md:inline-flex">
                     {{ t('nav.users') }}
