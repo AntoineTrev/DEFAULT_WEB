@@ -119,6 +119,35 @@ scripts/run.sh down    # stop both modes
 - Dev PocketBase: `http://localhost:${BACKEND_PORT}` (8081 by default)
 - Prod: only the frontend port is published; `/api` and `/admin-api` are proxied by Caddy.
 - In dev, `scripts/setup-pb.mjs` runs after the containers are healthy and creates the app admin user idempotently.
+- The same script provisions the CMS collections and seeds the initial portfolio content when they are empty.
+
+---
+
+## Portfolio CMS
+
+The public portfolio (`/`) is fully data-driven: it reads `profile`, `technologies`,
+`skills`, `experiences` and `education` from PocketBase and falls back to the
+bundled defaults if those collections are unavailable.
+
+| Collection     | Public read | Who can write                 | Used for                          |
+| -------------- | ----------- | ----------------------------- | --------------------------------- |
+| `profile`      | yes         | app users with `role=admin`   | Hero, bio, contact info, counters |
+| `technologies` | yes         | app users with `role=admin`   | Technology chips                  |
+| `skills`       | yes         | app users with `role=admin`   | Skill cards and levels            |
+| `experiences`  | yes         | app users with `role=admin`   | Experience timeline               |
+| `education`    | yes         | app users with `role=admin`   | Education timeline                |
+| `messages`     | no          | anonymous create, admin rest  | Contact form submissions          |
+
+An account with `role=admin` reaches the dashboard at `/admin`: an inbox for
+contact messages, a profile editor (including photo upload) and generic CRUD
+tables for the content collections. Anonymous submissions are always stored
+with `read=false` by the `onRecordCreateRequest` hook; only admins can list,
+read, update or delete them.
+
+`backend/pb_migrations/` is gitignored on purpose (PocketBase also writes
+auto-generated migrations there). `scripts/setup-pb.mjs` is therefore the
+versioned source of truth for the schema and the seed content: a fresh clone
+bootstraps the whole CMS from it.
 
 ---
 
