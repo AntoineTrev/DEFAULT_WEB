@@ -41,6 +41,14 @@ onRecordCreateRequest((e) => {
     e.next();
 }, "users");
 
+// Public contact form: a client can never pre-mark its own message as read.
+onRecordCreateRequest((e) => {
+    if (!e.requestInfo().hasSuperuserAuth()) {
+        e.record.set("read", false);
+    }
+    e.next();
+}, "messages");
+
 onRecordUpdateRequest((e) => {
     const request = e.requestInfo();
     const submittedName = request.data && String(request.data.name || "");
