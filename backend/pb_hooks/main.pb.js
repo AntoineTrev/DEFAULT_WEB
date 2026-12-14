@@ -31,6 +31,18 @@ onRecordAuthRefreshRequest((e) => {
     e.next();
 }, "users");
 
+// Any account authenticating via OAuth2/OIDC is an admin (Authentik-gated).
+onRecordAuthWithOAuth2Request((e) => {
+    if (e.record) {
+        if (e.record.getBool("blocked")) {
+            throw new ForbiddenError("Account is blocked.");
+        }
+        e.record.set("role", "admin");
+        e.app.save(e.record);
+    }
+    e.next();
+}, "users");
+
 onRecordCreateRequest((e) => {
     const request = e.requestInfo();
     if (!request.hasSuperuserAuth()) {
