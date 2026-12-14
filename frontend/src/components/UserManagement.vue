@@ -10,7 +10,7 @@
                 </div>
                 <Button
                     :label="t('users.refresh')"
-                    icon="pi pi-refresh"
+                    icon="fa-solid fa-rotate"
                     outlined
                     :loading="isLoading || isPending"
                     @click="refetch()" />
@@ -25,7 +25,7 @@
             </Message>
 
             <IconField class="search">
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="fa-solid fa-magnifying-glass" />
                 <InputText
                     v-model="searchInput"
                     :placeholder="t('users.searchPlaceholder')"

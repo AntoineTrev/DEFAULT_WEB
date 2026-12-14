@@ -1,6 +1,6 @@
 <template>
     <Toast />
-    <AppNavbar v-if="!isHome" />
+    <AppNavbar />
     <main
         class="app-main"
         :class="{ 'app-main--portfolio': isHome }">

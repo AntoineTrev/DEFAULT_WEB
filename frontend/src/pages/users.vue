@@ -6,7 +6,7 @@
                     <h1>{{ t('users.title') }}</h1>
                     <Button
                         :label="t('users.refresh')"
-                        icon="pi pi-refresh"
+                        icon="fa-solid fa-rotate"
                         outlined
                         :loading="loading"
                         @click="load" />
@@ -55,7 +55,7 @@
                         <template #body="{ data }">
                             <Button
                                 :label="data.blocked ? t('users.unblock') : t('users.block')"
-                                :icon="data.blocked ? 'pi pi-check' : 'pi pi-ban'"
+                                :icon="data.blocked ? 'fa-solid fa-check' : 'fa-solid fa-ban'"
                                 :severity="data.blocked ? 'success' : 'danger'"
                                 outlined
                                 size="small"

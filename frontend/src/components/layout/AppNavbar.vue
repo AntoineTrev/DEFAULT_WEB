@@ -32,31 +32,31 @@ const menuItems = computed<MenuItem[]>(() => {
         items.push(
             {
                 label: t('nav.cms'),
-                icon: 'pi pi-file-edit',
+                icon: 'fa-solid fa-pen-to-square',
                 command: () => router.push({ path: '/admin' }),
             },
-            { label: t('nav.users'), icon: 'pi pi-users', command: () => router.push({ path: '/users' }) },
+            { label: t('nav.users'), icon: 'fa-solid fa-users', command: () => router.push({ path: '/users' }) },
             { separator: true },
         )
     }
     items.push(
         {
             label: t('nav.changePassword'),
-            icon: 'pi pi-key',
+            icon: 'fa-solid fa-key',
             command: () => router.push({ path: '/settings/password' }),
         },
         {
             label: t('nav.changeEmail'),
-            icon: 'pi pi-envelope',
+            icon: 'fa-solid fa-envelope',
             command: () => router.push({ path: '/settings/email' }),
         },
         {
             label: t('nav.changeName'),
-            icon: 'pi pi-user-edit',
+            icon: 'fa-solid fa-user-pen',
             command: () => router.push({ path: '/settings/username' }),
         },
         { separator: true },
-        { label: t('nav.logout'), icon: 'pi pi-sign-out', command: logout },
+        { label: t('nav.logout'), icon: 'fa-solid fa-right-from-bracket', command: logout },
     )
     return items
 })
@@ -79,19 +79,14 @@ function logout(): void {
                 class="app-navbar__brand"
                 :aria-label="t('nav.home')">
                 <i
-                    class="pi pi-server"
+                    class="fa-solid fa-code"
                     aria-hidden="true" />
-                <span>DEFAULT_WEB</span>
+                <span>Antoine Trevel</span>
             </RouterLink>
 
             <nav
                 class="app-navbar__actions flex align-items-center gap-2"
                 :aria-label="t('nav.navigation')">
-                <RouterLink
-                    to="/"
-                    class="app-navbar__link hidden md:inline-flex">
-                    {{ t('nav.home') }}
-                </RouterLink>
                 <RouterLink
                     v-if="isAdmin"
                     to="/admin"
@@ -126,7 +121,7 @@ function logout(): void {
                     :title="isDark ? t('nav.themeLight') : t('nav.themeDark')"
                     @click="themeStore.toggleTheme">
                     <i
-                        :class="isDark ? 'pi pi-sun' : 'pi pi-moon'"
+                        :class="isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"
                         aria-hidden="true" />
                 </Button>
 
@@ -140,7 +135,7 @@ function logout(): void {
                     :title="t('releases.show')"
                     @click="releaseModal?.open()">
                     <i
-                        class="pi pi-book"
+                        class="fa-solid fa-book"
                         aria-hidden="true" />
                 </Button>
                 <ReleaseNotesModal ref="releaseModal" />
@@ -155,11 +150,11 @@ function logout(): void {
                         :title="t('nav.userMenu', { name: displayName })"
                         @click="toggleMenu">
                         <i
-                            class="pi pi-user"
+                            class="fa-solid fa-user"
                             aria-hidden="true" />
                         <span class="app-navbar__username hidden md:inline-flex">{{ displayName }}</span>
                         <i
-                            class="pi pi-angle-down"
+                            class="fa-solid fa-chevron-down"
                             aria-hidden="true" />
                     </Button>
                     <Menu
@@ -172,7 +167,7 @@ function logout(): void {
                     type="button"
                     class="app-navbar__login"
                     :label="t('nav.login')"
-                    icon="pi pi-sign-in"
+                    icon="fa-solid fa-right-to-bracket"
                     @click="router.push({ path: '/login' })" />
             </nav>
         </div>

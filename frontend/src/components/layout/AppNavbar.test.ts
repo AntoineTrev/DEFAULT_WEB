@@ -39,9 +39,11 @@ describe('AppNavbar', () => {
 
     it('renders the brand and the public navigation links', async () => {
         const wrapper = await mountNavbar()
-        expect(wrapper.text()).toContain('DEFAULT_WEB')
-        expect(wrapper.text()).toContain('Home')
+        expect(wrapper.text()).toContain('Antoine Trevel')
+        // No "Users" link for anonymous users; login action is shown instead.
         expect(wrapper.text()).not.toContain('Users')
+        const html = wrapper.html()
+        expect(html).toContain('fa-right-to-bracket')
     })
 
     it('shows the CMS and users links to administrators', async () => {
