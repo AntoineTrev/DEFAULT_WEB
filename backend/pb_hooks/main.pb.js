@@ -61,6 +61,39 @@ onRecordCreateRequest((e) => {
     e.next();
 }, "messages");
 
+// Contact form delivery via Stalwart (configured as PocketBase SMTP).
+// Runs after creation: storing the message must not fail if mail delivery fails.
+onRecordAfterCreateSuccess((e) => {
+    try {
+        const profile = e.app.findRecordsByFilter("profile", "", "created", 1, 0)[0];
+        const to = (profile && profile.getString("email")) || e.app.settings().meta.senderAddress;
+        if (!to) {
+            return;
+        }
+        const name = e.record.getString("name");
+        const email = e.record.getString("email");
+        const body = e.record.getString("message");
+        const message = new MailerMessage({
+            from: {
+                address: e.app.settings().meta.senderAddress || "no-reply@localhost",
+                name: e.app.settings().meta.senderName || "Portfolio",
+            },
+            to: [{ address: to }],
+            replyTo: { address: email, name: name || email },
+            subject: "[Portfolio] Nouveau message de " + (name || email),
+            text:
+                "Nouveau message reçu depuis le formulaire de contact.\n\n" +
+                "Nom: " + name + "\n" +
+                "Email: " + email + "\n\n" +
+                "Message:\n" + body + "\n",
+        });
+        e.app.newMailClient().send(message);
+    } catch (err) {
+        e.app.logger().error("contact mail delivery failed", "error", String(err));
+    }
+    e.next();
+}, "messages");
+
 onRecordUpdateRequest((e) => {
     const request = e.requestInfo();
     const submittedName = request.data && String(request.data.name || "");
