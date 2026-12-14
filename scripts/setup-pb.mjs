@@ -21,6 +21,15 @@ const ADMIN_EMAIL = process.env.ADMIN_EMAIL ?? "admin@default-web.local";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "dev-admin-1234";
 const USERS = "users";
 
+const OIDC_ENABLED = process.env.OIDC_ENABLED === "true";
+const OIDC_NAME = process.env.OIDC_NAME || "oidc";
+const OIDC_DISPLAY_NAME = process.env.OIDC_DISPLAY_NAME || "OIDC";
+const OIDC_CLIENT_ID = process.env.OIDC_CLIENT_ID || "";
+const OIDC_CLIENT_SECRET = process.env.OIDC_CLIENT_SECRET || "";
+const OIDC_AUTH_URL = process.env.OIDC_AUTH_URL || "";
+const OIDC_TOKEN_URL = process.env.OIDC_TOKEN_URL || "";
+const OIDC_USERINFO_URL = process.env.OIDC_USERINFO_URL || "";
+
 // Content collections are publicly readable and writable by app admins only.
 // Messages are the opposite: anyone may submit the contact form, but only
 // admins may read, update or delete submissions.
@@ -138,78 +147,79 @@ const CMS_SEED = {
     profile: [
         {
             greeting: "Bonjour, je suis",
-            displayName: "Alex Martin",
-            tagline: "Développeur web passionné par la création d'expériences simples, utiles et durables.",
-            bio: "Je conçois des applications web modernes, accessibles et éco-responsables. J'aime transformer des besoins concrets en interfaces claires, avec une attention particulière portée à la performance et à l'expérience utilisateur.",
-            photoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=380&h=380&fit=crop",
-            email: "contact@monportfolio.dev",
-            location: "France (télétravail)",
-            availability: "Disponible pour de nouveaux projets",
+            displayName: "Antoine Trevel",
+            tagline:
+                "Développeur web motivé, curieux et orienté back-end / API. J'aime apprendre de nouvelles façons de faire et transformer les besoins concrets en solutions fiables.",
+            bio: "Développeur web avec une expérience en alternance chez Cloud Temple et SRA Ouest, et un parcours en conception d'applications, d'API et d'interfaces web. Habitué au travail en autonomie comme en équipe, je m'appuie sur la veille technologique pour rester à jour sur les bonnes pratiques.",
+            photoUrl: "",
+            email: "trevel.antoine@gmail.com",
+            location: "Caen, France",
+            availability: "Disponible pour un CDD ou un CDI (développement web back-end / conception d'API)",
             cvUrl: "",
-            github: "",
+            github: "https://github.com/atrevel",
             linkedin: "",
             twitter: "",
-            yearsExperience: 6,
-            projectsCount: 24,
+            yearsExperience: 3,
+            projectsCount: 10,
         },
     ],
     technologies: [
-        { name: "Vue.js", icon: "fa-brands fa-vuejs", sort: 1, visible: true },
-        { name: "JavaScript", icon: "fa-brands fa-js", sort: 2, visible: true },
-        { name: "TypeScript", icon: "fa-solid fa-code", sort: 3, visible: true },
-        { name: "PrimeVue", icon: "fa-solid fa-layer-group", sort: 4, visible: true },
-        { name: "Tailwind CSS", icon: "fa-solid fa-wind", sort: 5, visible: true },
-        { name: "UI / UX", icon: "fa-solid fa-palette", sort: 6, visible: true },
+        { name: "Python / Django", icon: "fa-brands fa-python", sort: 1, visible: true },
+        { name: "API REST", icon: "fa-solid fa-plug", sort: 2, visible: true },
+        { name: "Vue.js", icon: "fa-brands fa-vuejs", sort: 3, visible: true },
+        { name: "Docker", icon: "fa-brands fa-docker", sort: 4, visible: true },
+        { name: "MySQL / SQL", icon: "fa-solid fa-database", sort: 5, visible: true },
+        { name: "PHP / jQuery", icon: "fa-brands fa-php", sort: 6, visible: true },
     ],
     skills: [
         {
-            title: "Frontend",
-            icon: "fa-solid fa-code",
-            badge: "Avancé",
-            level: 90,
+            title: "Back-end & API",
+            icon: "fa-solid fa-server",
+            badge: "Principal",
+            level: 85,
             bullets: [
-                "Développement d'interfaces modernes et réactives",
-                "Intégration de composants (PrimeVue)",
-                "Expérience performante et accessible",
+                "Conception et développement d'API avec Django",
+                "Modélisation et gestion de bases de données (MySQL / SQL)",
+                "Intégration de services et logique métier",
             ],
             sort: 1,
             visible: true,
         },
         {
-            title: "Backend",
-            icon: "fa-solid fa-server",
-            badge: "Intermédiaire",
+            title: "Front-end",
+            icon: "fa-solid fa-code",
+            badge: "Solide",
             level: 75,
             bullets: [
-                "Conception d'API robustes et sécurisées",
-                "Gestion des données et de la logique métier",
-                "Intégration avec des services tiers",
+                "Développement d'interfaces web avec Vue.js",
+                "Intégration HTML/CSS/JavaScript et jQuery",
+                "Souci d'une expérience utilisateur claire et efficace",
             ],
             sort: 2,
             visible: true,
         },
         {
-            title: "UI / UX",
-            icon: "fa-solid fa-palette",
-            badge: "Avancé",
-            level: 85,
+            title: "DevOps & outils",
+            icon: "fa-solid fa-screwdriver-wrench",
+            badge: "Opérationnel",
+            level: 70,
             bullets: [
-                "Conception d'interfaces intuitives et épurées",
-                "Parcours utilisateur centré sur le besoin",
-                "Design cohérent, accessible et responsive",
+                "Conteneurisation avec Docker",
+                "Tests d'API avec Postman",
+                "Gestion de versions et travail en équipe (Git)",
             ],
             sort: 3,
             visible: true,
         },
         {
-            title: "Outils",
-            icon: "fa-solid fa-gear",
-            badge: "Avancé",
-            level: 80,
+            title: "Qualités professionnelles",
+            icon: "fa-solid fa-user-check",
+            badge: "Au quotidien",
+            level: 90,
             bullets: [
-                "Environnement de développement moderne",
-                "Gestion de versions et collaboration (Git)",
-                "Qualité, tests et déploiement continu",
+                "Curieux, autonome et force de proposition",
+                "Adaptable, avec un bon esprit d'équipe",
+                "Veille technologique et apprentissage continu",
             ],
             sort: 4,
             visible: true,
@@ -217,48 +227,65 @@ const CMS_SEED = {
     ],
     experiences: [
         {
-            period: "2023 – Aujourd'hui",
-            role: "Développeur web",
-            company: "Indépendant",
-            description: "Création d'applications web modernes et éco-responsables.",
-            tags: ["Vue.js", "TypeScript"],
+            period: "Sept. 2019 – Nov. 2020",
+            role: "Développeur (alternance)",
+            company: "Cloud Temple — Caen",
+            description:
+                "Développement d'une application tiers conteneurisée (Docker) avec gestion d'API (Django + Postman), base de données MySQL et IHM front-end Vue.js, en autonomie avec la méthode Agile/Scrum.",
+            tags: ["Django", "Docker", "Vue.js", "MySQL", "Agile/Scrum"],
             sort: 1,
             visible: true,
         },
         {
-            period: "2021 – 2023",
-            role: "Développeur web",
-            company: "GreenApps",
-            description: "Développement d'applications liées à la nature et à l'environnement.",
-            tags: ["Vue.js", "Tailwind CSS"],
+            period: "Sept. 2017 – Juin 2019",
+            role: "Consultant / Développeur (alternance)",
+            company: "SRA Ouest — Rennes",
+            description: "Consultant et développeur sur l'ERP Sage X3 avec le langage L4G.",
+            tags: ["Sage X3", "L4G", "ERP"],
             sort: 2,
             visible: true,
         },
         {
-            period: "2019 – 2021",
-            role: "Intégrateur web",
-            company: "WebNature",
-            description: "Intégration d'interfaces modernes et responsives.",
-            tags: ["HTML", "CSS"],
+            period: "Sept. 2016 – Nov. 2016",
+            role: "Développeur back-end (stage)",
+            company: "Net Conception — Caen",
+            description: "Développement back-end en PHP et utilisation de jQuery.",
+            tags: ["PHP", "jQuery"],
             sort: 3,
             visible: true,
         },
     ],
     education: [
         {
-            period: "2018 – 2020",
-            school: "IUT Informatique – Lille",
-            degree: "DUT Informatique (Bac +2)",
-            description: "Bases du développement, bases de données, réseaux et gestion de projet.",
+            period: "Sept. 2019 – Nov. 2020",
+            school: "CESI — École supérieure de l'alternance, Rouen",
+            degree: "Master 2 MSI — Manager des Systèmes d'Information",
+            description: "Management des systèmes d'information, pilotage de projets et expertise technique.",
             sort: 1,
             visible: true,
         },
         {
-            period: "2015 – 2018",
-            school: "Lycée Jean Monnet",
-            degree: "Baccalauréat Scientifique",
-            description: "Bac S, spécialité informatique.",
+            period: "Sept. 2017 – Juin 2019",
+            school: "ENI — École Informatique, Rennes",
+            degree: "Master 1 CDI — Concepteur Développeur Informatique",
+            description: "Conception et développement d'applications.",
             sort: 2,
+            visible: true,
+        },
+        {
+            period: "Sept. 2015 – Juin 2017",
+            school: "Institut Lemonnier, Caen",
+            degree: "BTS SNIR — Systèmes Numériques, Informatique et Réseaux",
+            description: "Informatique, réseaux et systèmes embarqués.",
+            sort: 3,
+            visible: true,
+        },
+        {
+            period: "Sept. 2012 – Juin 2013",
+            school: "Institut Lemonnier, Caen",
+            degree: "Bac SSI — Scientifique option Sciences de l'Ingénieur",
+            description: "Baccalauréat scientifique, option sciences de l'ingénieur.",
+            sort: 4,
             visible: true,
         },
     ],
@@ -507,10 +534,64 @@ async function ensureAdminUser(token) {
     console.log("  + app admin user created");
 }
 
+function desiredOAuth2Config() {
+    if (!OIDC_ENABLED) {
+        return { enabled: false, mappedFields: {}, providers: [] };
+    }
+    const required = [OIDC_CLIENT_ID, OIDC_CLIENT_SECRET, OIDC_AUTH_URL, OIDC_TOKEN_URL, OIDC_USERINFO_URL];
+    if (required.some((v) => !v)) {
+        throw new Error("OIDC is enabled but OIDC_* env vars are incomplete.");
+    }
+    return {
+        enabled: true,
+        mappedFields: {
+            id: "",
+            name: "name",
+            username: "",
+            avatarURL: "",
+        },
+        providers: [
+            {
+                name: OIDC_NAME,
+                displayName: OIDC_DISPLAY_NAME,
+                clientId: OIDC_CLIENT_ID,
+                clientSecret: OIDC_CLIENT_SECRET,
+                authURL: OIDC_AUTH_URL,
+                tokenURL: OIDC_TOKEN_URL,
+                userInfoURL: OIDC_USERINFO_URL,
+                pkce: true,
+            },
+        ],
+    };
+}
+
+async function configureOAuth2(token) {
+    console.log("  configuring OAuth2/OIDC");
+    const collection = await api(`/api/collections/${USERS}`, { token });
+    const desired = desiredOAuth2Config();
+
+    // Preserve any unrelated mapped fields already set.
+    const current = collection.oauth2 ?? {};
+    const next = {
+        ...current,
+        ...desired,
+        mappedFields: { ...(current.mappedFields ?? {}), ...(desired.mappedFields ?? {}) },
+    };
+
+    const changed = JSON.stringify(current) !== JSON.stringify(next);
+    if (changed) {
+        await api(`/api/collections/${USERS}`, { method: "PATCH", token, body: { oauth2: next } });
+        console.log(`  + OAuth2 ${OIDC_ENABLED ? `enabled (${OIDC_NAME})` : "disabled"}`);
+    } else {
+        console.log(`  = OAuth2 already ${OIDC_ENABLED ? `enabled (${OIDC_NAME})` : "disabled"}`);
+    }
+}
+
 async function main() {
     console.log(`PocketBase setup — ${PB_URL}`);
     const token = await getSuperToken();
     await configureUsers(token);
+    await configureOAuth2(token);
     await ensureCmsCollections(token);
     await seedCmsContent(token);
     await ensureAdminUser(token);
