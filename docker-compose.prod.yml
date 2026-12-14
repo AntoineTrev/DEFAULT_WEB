@@ -5,6 +5,9 @@ services:
       dockerfile: Dockerfile.prod
       args:
         VITE_FRONTEND_PORT: ${FRONTEND_PORT}
+        VITE_OIDC_ENABLED: ${VITE_OIDC_ENABLED:-false}
+        VITE_OIDC_PROVIDER: ${VITE_OIDC_PROVIDER:-oidc}
+        VITE_OIDC_DISPLAY_NAME: ${VITE_OIDC_DISPLAY_NAME:-SSO}
     container_name: frontend
     restart: unless-stopped
     ports:

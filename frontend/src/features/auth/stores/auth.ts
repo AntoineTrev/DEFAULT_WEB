@@ -17,6 +17,10 @@ export const useAuthStore = defineStore('auth', () => {
         user.value = await authService.login(identity, password)
     }
 
+    async function loginWithOAuth2(provider: string): Promise<void> {
+        user.value = await authService.loginWithOAuth2(provider)
+    }
+
     async function register(payload: RegisterPayload): Promise<void> {
         user.value = await authService.register(payload)
     }
@@ -54,6 +58,7 @@ export const useAuthStore = defineStore('auth', () => {
         user,
         isAuthenticated,
         login,
+        loginWithOAuth2,
         register,
         logout,
         refresh,

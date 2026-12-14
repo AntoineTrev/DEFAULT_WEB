@@ -7,6 +7,9 @@ services:
         VITE_BACKEND_PORT: ${BACKEND_PORT}
         VITE_FRONTEND_PORT: ${FRONTEND_PORT}
         VITE_FRONTEND_HMR_HOST: ${FRONTEND_HMR_HOST}
+        VITE_OIDC_ENABLED: ${VITE_OIDC_ENABLED:-false}
+        VITE_OIDC_PROVIDER: ${VITE_OIDC_PROVIDER:-oidc}
+        VITE_OIDC_DISPLAY_NAME: ${VITE_OIDC_DISPLAY_NAME:-SSO}
     container_name: frontend
     restart: unless-stopped
     ports:

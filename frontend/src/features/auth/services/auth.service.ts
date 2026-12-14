@@ -35,6 +35,16 @@ export const authService = {
         return user
     },
 
+    async loginWithOAuth2(provider: string): Promise<AuthUser> {
+        const { record } = await pb.collection(USERS).authWithOAuth2<RecordModel>({ provider })
+        const user = toAuthUser(record)
+        if (user.blocked) {
+            pb.authStore.clear()
+            throw new BlockedError()
+        }
+        return user
+    },
+
     async register(payload: RegisterPayload): Promise<AuthUser> {
         await pb.collection(USERS).create<RecordModel>({
             name: payload.name,
