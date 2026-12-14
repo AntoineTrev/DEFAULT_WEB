@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { admin, mockAuth, signIn, type TestUser } from './helpers'
+import { admin, mockAuth, mockCms, signIn, type TestUser } from './helpers'
 
 const users: TestUser[] = [
     { ...admin, id: 'u1', name: 'Alice', email: 'alice@example.com', role: 'user' },
@@ -29,9 +29,11 @@ async function mockAdminApi(page: Page, items: TestUser[], status = 200): Promis
 }
 
 async function openUsers(page: Page): Promise<void> {
+    await mockCms(page)
     await mockAuth(page, admin)
     await signIn(page)
-    await page.getByRole('link', { name: /View users/ }).click()
+    await page.waitForURL('/')
+    await page.goto('/users')
     await expect(page).toHaveURL(/\/users$/)
 }
 

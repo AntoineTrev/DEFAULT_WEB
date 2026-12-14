@@ -1,13 +1,15 @@
 import { expect, test } from '@playwright/test'
-import { admin, fakeToken, mockAuth, regularUser, signIn } from './helpers'
+import { admin, fakeToken, mockAuth, mockCms, regularUser, signIn } from './helpers'
 
-test('signs in with a users account and reaches the protected home', async ({ page }) => {
+test('signs in with a users account and reaches the portfolio', async ({ page }) => {
+    await mockCms(page)
     await mockAuth(page, admin)
     await signIn(page)
 
     await expect(page).toHaveURL('/')
-    await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible()
-    await expect(page.getByRole('link', { name: /View users/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Alex Martin' })).toBeVisible()
+    // Admin access is available from the consistent navbar (not a hero-only button).
+    await expect(page.getByRole('link', { name: 'Site content' })).toBeVisible()
 })
 
 test('shows an inline error when credentials are rejected', async ({ page }) => {
@@ -32,17 +34,28 @@ test('redirects anonymous visitors to the sign-in page', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
 })
 
+test('shows the public portfolio to anonymous visitors', async ({ page }) => {
+    await mockCms(page)
+    await page.goto('/')
+
+    await expect(page.getByRole('heading', { name: 'Alex Martin' })).toBeVisible()
+    await expect(page.getByRole('button', { name: /Sign in|Se connecter/ })).toBeVisible()
+})
+
 test('denies the users page to a non-admin account', async ({ page }) => {
+    await mockCms(page)
     await mockAuth(page, regularUser)
     await signIn(page, 'alice@example.com')
     await expect(page).toHaveURL('/')
 
     await page.goto('/users')
     await expect(page).toHaveURL('/')
+    await expect(page.getByRole('heading', { name: 'Alex Martin' })).toBeVisible()
 })
 
 test('registers a new account and signs it in', async ({ page }) => {
     const token = fakeToken()
+    await mockCms(page)
     await page.route('**/api/collections/users/records', route =>
         route.fulfill({ json: { ...regularUser, id: 'u-new' } }),
     )
@@ -61,17 +74,21 @@ test('registers a new account and signs it in', async ({ page }) => {
     await page.getByRole('button', { name: 'Create account' }).click()
 
     await expect(page).toHaveURL('/')
-    await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Alex Martin' })).toBeVisible()
 })
 
-test('logs out and requires a new sign-in', async ({ page }) => {
+test('logs out and keeps the public portfolio reachable', async ({ page }) => {
+    await mockCms(page)
     await mockAuth(page, admin)
     await signIn(page)
+    await page.waitForURL('/')
 
+    await page.goto('/settings/username')
     await page.getByRole('button', { name: 'User menu: Admin' }).click()
     await page.getByRole('menuitem', { name: 'Log out' }).click()
 
     await expect(page).toHaveURL(/\/login(\?|$)/)
     await page.goto('/')
-    await expect(page).toHaveURL(/\/login(\?|$)/)
+    await expect(page).toHaveURL('/')
+    await expect(page.getByRole('heading', { name: 'Alex Martin' })).toBeVisible()
 })
