@@ -10,29 +10,45 @@ export const CONTACT_LIMITS = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export function validateContactInput(input: ContactInput): ContactErrors {
-    const errors: ContactErrors = {}
+export type ContactErrorKey =
+    | 'portfolio.contact.errors.nameRequired'
+    | 'portfolio.contact.errors.nameTooLong'
+    | 'portfolio.contact.errors.emailRequired'
+    | 'portfolio.contact.errors.emailInvalid'
+    | 'portfolio.contact.errors.emailTooLong'
+    | 'portfolio.contact.errors.messageRequired'
+    | 'portfolio.contact.errors.messageTooLong'
+
+export interface ContactError {
+    key: ContactErrorKey
+    params?: Record<string, number>
+}
+
+export type ContactErrorMap = Partial<Record<keyof ContactInput, ContactError>>
+
+export function validateContactInput(input: ContactInput): ContactErrorMap {
+    const errors: ContactErrorMap = {}
     const name = input.name.trim()
     const email = input.email.trim()
     const message = input.message.trim()
 
-    if (!name) errors.name = 'Le nom est requis.'
+    if (!name) errors.name = { key: 'portfolio.contact.errors.nameRequired' }
     else if (name.length > CONTACT_LIMITS.name)
-        errors.name = `Le nom ne peut pas dépasser ${CONTACT_LIMITS.name} caractères.`
+        errors.name = { key: 'portfolio.contact.errors.nameTooLong', params: { max: CONTACT_LIMITS.name } }
 
-    if (!email) errors.email = "L'email est requis."
-    else if (!EMAIL_RE.test(email)) errors.email = "L'email n'est pas valide."
+    if (!email) errors.email = { key: 'portfolio.contact.errors.emailRequired' }
+    else if (!EMAIL_RE.test(email)) errors.email = { key: 'portfolio.contact.errors.emailInvalid' }
     else if (email.length > CONTACT_LIMITS.email)
-        errors.email = `L'email ne peut pas dépasser ${CONTACT_LIMITS.email} caractères.`
+        errors.email = { key: 'portfolio.contact.errors.emailTooLong', params: { max: CONTACT_LIMITS.email } }
 
-    if (!message) errors.message = 'Le message est requis.'
+    if (!message) errors.message = { key: 'portfolio.contact.errors.messageRequired' }
     else if (message.length > CONTACT_LIMITS.message)
-        errors.message = `Le message ne peut pas dépasser ${CONTACT_LIMITS.message} caractères.`
+        errors.message = { key: 'portfolio.contact.errors.messageTooLong', params: { max: CONTACT_LIMITS.message } }
 
     return errors
 }
 
-export function hasContactErrors(errors: ContactErrors): boolean {
+export function hasContactErrors(errors: ContactErrorMap): boolean {
     return Object.values(errors).some(Boolean)
 }
 

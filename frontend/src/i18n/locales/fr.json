@@ -4,7 +4,9 @@
         "refresh": "Actualiser",
         "cancel": "Annuler",
         "save": "Enregistrer",
-        "delete": "Supprimer"
+        "delete": "Supprimer",
+        "yes": "Oui",
+        "no": "Non"
     },
     "nav": {
         "home": "Accueil",
@@ -31,6 +33,8 @@
         "name": "Nom",
         "signIn": "Se connecter",
         "signingIn": "Connexion...",
+        "or": "ou",
+        "ssoWith": "Se connecter avec {provider}",
         "failed": "E-mail ou mot de passe invalide.",
         "blocked": "Ce compte est bloqué. Contactez un administrateur.",
         "register": "Créer le compte",
@@ -100,5 +104,175 @@
         "title": "Bienvenue",
         "subtitle": "Gérez les comptes enregistrés dans PocketBase.",
         "viewUsers": "Voir les utilisateurs"
+    },
+    "admin": {
+        "title": "Administration",
+        "subtitle": "Gérez le contenu du portfolio, le profil public et les messages reçus.",
+        "viewSite": "Voir le site",
+        "refresh": "Actualiser",
+        "actions": "Actions",
+        "deleteConfirmTitle": "Confirmer la suppression",
+        "deleteConfirmBody": "Supprimer « {name} » ? Cette action est définitive.",
+        "tabs": {
+            "messages": "Messages",
+            "profile": "Profil",
+            "content": "Contenu"
+        },
+        "messages": {
+            "title": "Messages reçus",
+            "refresh": "Actualiser les messages",
+            "empty": "Aucun message pour le moment.",
+            "name": "Nom",
+            "email": "Email",
+            "message": "Message",
+            "receivedAt": "Reçu le",
+            "status": "État",
+            "read": "Lu",
+            "unreadLabel": "Non lu",
+            "markRead": "Marquer lu",
+            "markUnread": "Marquer non lu",
+            "delete": "Supprimer le message de {name}",
+            "deleteConfirm": "Supprimer le message de « {name} » ? Cette action est définitive.",
+            "unread": "{count} non lu",
+            "loadError": "Impossible de charger les messages.",
+            "updateError": "Impossible de mettre à jour l'état du message.",
+            "deleteError": "La suppression a échoué."
+        },
+        "profile": {
+            "title": "Profil public",
+            "greeting": "Salutation",
+            "displayName": "Nom affiché",
+            "tagline": "Accroche",
+            "bio": "Biographie",
+            "email": "Email public",
+            "location": "Localisation",
+            "availability": "Disponibilité",
+            "cvUrl": "Lien du CV",
+            "github": "GitHub",
+            "linkedin": "LinkedIn",
+            "twitter": "Twitter / X",
+            "photoUrl": "Photo par URL",
+            "yearsExperience": "Années d'expérience",
+            "projectsCount": "Projets réalisés",
+            "photoUpload": "Changer la photo",
+            "photoHint": "JPG, PNG, WEBP ou GIF, 5 Mo maximum.",
+            "photoNeedSave": "Enregistrez d'abord le profil.",
+            "save": "Enregistrer le profil",
+            "saved": "Profil enregistré.",
+            "loadError": "Impossible de charger le profil.",
+            "saveError": "L'enregistrement du profil a échoué.",
+            "nameRequired": "Le nom affiché est requis.",
+            "photoSaved": "Photo mise à jour.",
+            "photoError": "L'envoi de la photo a échoué."
+        },
+        "content": {
+            "add": "Ajouter une {item}",
+            "edit": "Modifier {name}",
+            "delete": "Supprimer {name}",
+            "addTitle": "Ajouter une {item}",
+            "editTitle": "Modifier une {item}",
+            "empty": "Aucune entrée. Ajoutez-en une pour l'afficher sur le site.",
+            "required": "Le champ « {field} » est requis.",
+            "saveError": "L'enregistrement a échoué. Vérifiez les champs et réessayez.",
+            "deleteError": "La suppression a échoué.",
+            "technologies": {
+                "label": "Technologies",
+                "singular": "technologie",
+                "hint": "Les puces affichées en haut de la section « Mes compétences »."
+            },
+            "skills": {
+                "label": "Compétences",
+                "singular": "compétence",
+                "hint": "Les cartes détaillées avec niveau et liste de points."
+            },
+            "experiences": {
+                "label": "Expériences",
+                "singular": "expérience",
+                "hint": "La timeline de la section « Expérience »."
+            },
+            "education": {
+                "label": "Formation",
+                "singular": "formation",
+                "hint": "La timeline de la section « Formation »."
+            }
+        },
+        "fields": {
+            "name": "Nom",
+            "icon": "Icône Font Awesome",
+            "sort": "Ordre",
+            "visible": "Visible sur le site",
+            "title": "Titre",
+            "badge": "Badge",
+            "level": "Niveau (0-100)",
+            "bullets": "Points (un par ligne)",
+            "period": "Période",
+            "role": "Poste",
+            "company": "Entreprise",
+            "description": "Description",
+            "tags": "Technologies (séparées par des virgules)",
+            "school": "Établissement",
+            "degree": "Diplôme"
+        }
+    },
+    "portfolio": {
+        "hero": {
+            "viewCv": "Voir mon CV",
+            "downloadCv": "Télécharger le CV",
+            "contactMe": "Me contacter",
+            "photoAlt": "Photo de profil de {name}"
+        },
+        "skills": {
+            "title": "Mes compétences",
+            "level": "Niveau"
+        },
+        "experience": {
+            "title": "Expérience"
+        },
+        "education": {
+            "title": "Formation"
+        },
+        "interests": {
+            "title": "Centres d'intérêt",
+            "items": {
+                "basketball": "Basket-ball",
+                "it": "Informatique",
+                "trekking": "Trekking",
+                "boardGames": "Jeux de société",
+                "movies": "Films / Séries",
+                "videoGames": "Jeux vidéo"
+            }
+        },
+        "contact": {
+            "title": "Contact",
+            "name": "Nom",
+            "email": "Email",
+            "message": "Message",
+            "namePlaceholder": "Votre nom",
+            "emailPlaceholder": "votre@email.com",
+            "messagePlaceholder": "Votre message…",
+            "send": "Envoyer",
+            "success": "Merci ! Votre message a bien été envoyé. Je vous répondrai dès que possible.",
+            "error": "L'envoi a échoué. Vous pouvez aussi me contacter directement par email.",
+            "location": "Localisation",
+            "errors": {
+                "nameRequired": "Le nom est requis.",
+                "nameTooLong": "Le nom ne peut pas dépasser {max} caractères.",
+                "emailRequired": "L'email est requis.",
+                "emailInvalid": "L'email n'est pas valide.",
+                "emailTooLong": "L'email ne peut pas dépasser {max} caractères.",
+                "messageRequired": "Le message est requis.",
+                "messageTooLong": "Le message ne peut pas dépasser {max} caractères."
+            },
+            "website": "Site web"
+        }
+    },
+    "notFound": {
+        "code": "404",
+        "eyebrow": "Page introuvable",
+        "title": "On dirait que vous vous êtes perdu.",
+        "text": "La page que vous cherchez n'existe pas, a été déplacée ou l'adresse contient une erreur.",
+        "home": "Retour à l'accueil",
+        "contact": "Me contacter",
+        "hint": "Vous pouvez aussi utiliser la navigation en haut de page pour retrouver votre chemin."
     }
 }

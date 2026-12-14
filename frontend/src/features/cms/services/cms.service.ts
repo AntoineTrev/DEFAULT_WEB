@@ -1,51 +1,74 @@
 import type { RecordModel } from 'pocketbase'
 import { pb } from '@/services/pocketbase'
 import { DEFAULT_PROFILE } from '../defaults'
+import Education from '@/schema/Education'
+import Experience from '@/schema/Experience'
+import ContactMessageModel from '@/schema/ContactMessage'
+import ProfileModel from '@/schema/Profile'
+import Skill from '@/schema/Skill'
+import Technology from '@/schema/Technology'
 import type {
     CmsCollection,
     ContactInput,
     ContactMessage,
     ContentCollection,
-    Education,
-    Experience,
+    Education as EducationType,
+    Experience as ExperienceType,
     Profile,
-    Skill,
-    Technology,
+    Skill as SkillType,
+    Technology as TechnologyType,
 } from '../types'
 
-type ContentRecord = Technology | Skill | Experience | Education
+type ContentRecord = TechnologyType | SkillType | ExperienceType | EducationType
 
 const SYSTEM_FIELDS = new Set(['id', 'created', 'updated', 'collectionId', 'collectionName', 'photo'])
+
+const contentModel = {
+    technologies: Technology,
+    skills: Skill,
+    experiences: Experience,
+    education: Education,
+} as const
 
 function contentQuery(collection: ContentCollection, publicOnly: boolean) {
     const query: { sort: string; filter?: string } = { sort: 'sort,created' }
     if (publicOnly) query.filter = 'visible = true'
-    return pb.collection(collection).getFullList<ContentRecord>(query)
+    const model = contentModel[collection]
+    return pb
+        .collection(collection)
+        .getFullList(query)
+        .then(items => items.map(r => model.hydrate(r as Record<string, unknown>)) as ContentRecord[])
 }
 
 export async function getProfile(): Promise<Profile> {
-    const result = await pb.collection('profile').getList<Profile>(1, 1, { sort: 'created' })
-    return result.items[0] ?? DEFAULT_PROFILE
+    const result = await pb.collection('profile').getList(1, 1, { sort: 'created' })
+    const record = result.items[0]
+    return record
+        ? (ProfileModel.hydrate(record as unknown as Record<string, unknown>) as unknown as Profile)
+        : DEFAULT_PROFILE
 }
 
-export function listTechnologies(publicOnly = true): Promise<Technology[]> {
-    return contentQuery('technologies', publicOnly) as Promise<Technology[]>
+export function listTechnologies(publicOnly = true): Promise<TechnologyType[]> {
+    return contentQuery('technologies', publicOnly) as Promise<TechnologyType[]>
 }
 
-export function listSkills(publicOnly = true): Promise<Skill[]> {
-    return contentQuery('skills', publicOnly) as Promise<Skill[]>
+export function listSkills(publicOnly = true): Promise<SkillType[]> {
+    return contentQuery('skills', publicOnly) as Promise<SkillType[]>
 }
 
-export function listExperiences(publicOnly = true): Promise<Experience[]> {
-    return contentQuery('experiences', publicOnly) as Promise<Experience[]>
+export function listExperiences(publicOnly = true): Promise<ExperienceType[]> {
+    return contentQuery('experiences', publicOnly) as Promise<ExperienceType[]>
 }
 
-export function listEducation(publicOnly = true): Promise<Education[]> {
-    return contentQuery('education', publicOnly) as Promise<Education[]>
+export function listEducation(publicOnly = true): Promise<EducationType[]> {
+    return contentQuery('education', publicOnly) as Promise<EducationType[]>
 }
 
 export async function listMessages(): Promise<ContactMessage[]> {
-    return pb.collection('messages').getFullList<ContactMessage>({ sort: '-created' })
+    const items = await pb.collection('messages').getFullList({ sort: '-created' })
+    return items.map(
+        r => ContactMessageModel.hydrate(r as unknown as Record<string, unknown>) as unknown as ContactMessage,
+    )
 }
 
 export async function countRecords(collection: CmsCollection, filter = ''): Promise<number> {
@@ -58,15 +81,17 @@ export async function saveProfile(profile: Partial<Profile>): Promise<Profile> {
     for (const [key, value] of Object.entries(profile)) {
         if (!SYSTEM_FIELDS.has(key)) data[key] = value
     }
-    return profile.id
-        ? pb.collection('profile').update<Profile>(profile.id, data)
-        : pb.collection('profile').create<Profile>(data)
+    const record = profile.id
+        ? await pb.collection('profile').update(profile.id, data)
+        : await pb.collection('profile').create(data)
+    return ProfileModel.hydrate(record as unknown as Record<string, unknown>) as unknown as Profile
 }
 
 export async function uploadProfilePhoto(id: string, file: File): Promise<Profile> {
     const form = new FormData()
     form.append('photo', file)
-    return pb.collection('profile').update<Profile>(id, form)
+    const record = await pb.collection('profile').update(id, form)
+    return ProfileModel.hydrate(record as unknown as Record<string, unknown>) as unknown as Profile
 }
 
 export function profilePhotoUrl(profile: Profile | null | undefined): string {
@@ -81,36 +106,40 @@ export function profilePhotoUrl(profile: Profile | null | undefined): string {
     return profile.photoUrl ?? ''
 }
 
-export function createContent<T extends ContentRecord>(
+export async function createContent(
     collection: ContentCollection,
     data: Record<string, unknown>,
-): Promise<T> {
-    return pb.collection(collection).create<T>(data) as Promise<T>
+): Promise<ContentRecord> {
+    const record = await pb.collection(collection).create(data)
+    return contentModel[collection].hydrate(record as unknown as Record<string, unknown>) as ContentRecord
 }
 
-export function updateContent<T extends ContentRecord>(
+export async function updateContent(
     collection: ContentCollection,
     id: string,
     data: Record<string, unknown>,
-): Promise<T> {
-    return pb.collection(collection).update<T>(id, data) as Promise<T>
+): Promise<ContentRecord> {
+    const record = await pb.collection(collection).update(id, data)
+    return contentModel[collection].hydrate(record as unknown as Record<string, unknown>) as ContentRecord
 }
 
 export async function deleteContent(collection: ContentCollection, id: string): Promise<void> {
     await pb.collection(collection).delete(id)
 }
 
-export function createMessage(input: ContactInput): Promise<ContactMessage> {
-    return pb.collection('messages').create<ContactMessage>({
+export async function createMessage(input: ContactInput): Promise<ContactMessage> {
+    const record = await pb.collection('messages').create({
         name: input.name.trim(),
         email: input.email.trim(),
         message: input.message.trim(),
         read: false,
     })
+    return ContactMessageModel.hydrate(record as unknown as Record<string, unknown>) as unknown as ContactMessage
 }
 
 export async function setMessageRead(id: string, read: boolean): Promise<ContactMessage> {
-    return pb.collection('messages').update<ContactMessage>(id, { read })
+    const record = await pb.collection('messages').update(id, { read })
+    return ContactMessageModel.hydrate(record as unknown as Record<string, unknown>) as unknown as ContactMessage
 }
 
 export async function deleteMessage(id: string): Promise<void> {

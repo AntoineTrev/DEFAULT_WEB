@@ -4,7 +4,7 @@ export type ContentFieldType = 'text' | 'textarea' | 'number' | 'checkbox' | 'li
 
 export interface ContentField {
     key: string
-    label: string
+    labelKey: string
     type: ContentFieldType
     required?: boolean
     min?: number
@@ -13,10 +13,10 @@ export interface ContentField {
 }
 
 export interface ContentConfig {
-    label: string
-    singular: string
+    labelKey: string
+    singularKey: string
     primary: string
-    hint: string
+    hintKey: string
     fields: ContentField[]
 }
 
@@ -24,59 +24,71 @@ export interface ContentConfig {
 // `lines` and `tags` are stored as JSON arrays but edited as text.
 export const CONTENT_CONFIG: Record<ContentCollection, ContentConfig> = {
     technologies: {
-        label: 'Technologies',
-        singular: 'technologie',
+        labelKey: 'admin.content.technologies.label',
+        singularKey: 'admin.content.technologies.singular',
         primary: 'name',
-        hint: 'Les puces affichées en haut de la section « Mes compétences ».',
+        hintKey: 'admin.content.technologies.hint',
         fields: [
-            { key: 'name', label: 'Nom', type: 'text', required: true },
-            { key: 'icon', label: 'Icône Font Awesome', type: 'text', placeholder: 'fa-brands fa-vuejs' },
-            { key: 'sort', label: 'Ordre', type: 'number', min: 0 },
-            { key: 'visible', label: 'Visible sur le site', type: 'checkbox' },
+            { key: 'name', labelKey: 'admin.fields.name', type: 'text', required: true },
+            { key: 'icon', labelKey: 'admin.fields.icon', type: 'text', placeholder: 'fa-brands fa-vuejs' },
+            { key: 'sort', labelKey: 'admin.fields.sort', type: 'number', min: 0 },
+            { key: 'visible', labelKey: 'admin.fields.visible', type: 'checkbox' },
         ],
     },
     skills: {
-        label: 'Compétences',
-        singular: 'compétence',
+        labelKey: 'admin.content.skills.label',
+        singularKey: 'admin.content.skills.singular',
         primary: 'title',
-        hint: 'Les cartes détaillées avec niveau et liste de points.',
+        hintKey: 'admin.content.skills.hint',
         fields: [
-            { key: 'title', label: 'Titre', type: 'text', required: true },
-            { key: 'icon', label: 'Icône Font Awesome', type: 'text', placeholder: 'fa-solid fa-code' },
-            { key: 'badge', label: 'Badge', type: 'text', placeholder: 'Avancé' },
-            { key: 'level', label: 'Niveau (0-100)', type: 'number', required: true, min: 0, max: 100 },
-            { key: 'bullets', label: 'Points (un par ligne)', type: 'lines' },
-            { key: 'sort', label: 'Ordre', type: 'number', min: 0 },
-            { key: 'visible', label: 'Visible sur le site', type: 'checkbox' },
+            { key: 'title', labelKey: 'admin.fields.title', type: 'text', required: true },
+            { key: 'icon', labelKey: 'admin.fields.icon', type: 'text', placeholder: 'fa-solid fa-code' },
+            { key: 'badge', labelKey: 'admin.fields.badge', type: 'text', placeholder: 'Avancé' },
+            { key: 'level', labelKey: 'admin.fields.level', type: 'number', required: true, min: 0, max: 100 },
+            { key: 'bullets', labelKey: 'admin.fields.bullets', type: 'lines' },
+            { key: 'sort', labelKey: 'admin.fields.sort', type: 'number', min: 0 },
+            { key: 'visible', labelKey: 'admin.fields.visible', type: 'checkbox' },
         ],
     },
     experiences: {
-        label: 'Expériences',
-        singular: 'expérience',
+        labelKey: 'admin.content.experiences.label',
+        singularKey: 'admin.content.experiences.singular',
         primary: 'role',
-        hint: 'La timeline de la section « Expérience ».',
+        hintKey: 'admin.content.experiences.hint',
         fields: [
-            { key: 'period', label: 'Période', type: 'text', required: true, placeholder: '2023 – Aujourd’hui' },
-            { key: 'role', label: 'Poste', type: 'text', required: true },
-            { key: 'company', label: 'Entreprise', type: 'text', required: true },
-            { key: 'description', label: 'Description', type: 'textarea' },
-            { key: 'tags', label: 'Technologies (séparées par des virgules)', type: 'tags' },
-            { key: 'sort', label: 'Ordre', type: 'number', min: 0 },
-            { key: 'visible', label: 'Visible sur le site', type: 'checkbox' },
+            {
+                key: 'period',
+                labelKey: 'admin.fields.period',
+                type: 'text',
+                required: true,
+                placeholder: '2023 – Aujourd’hui',
+            },
+            { key: 'role', labelKey: 'admin.fields.role', type: 'text', required: true },
+            { key: 'company', labelKey: 'admin.fields.company', type: 'text', required: true },
+            { key: 'description', labelKey: 'admin.fields.description', type: 'textarea' },
+            { key: 'tags', labelKey: 'admin.fields.tags', type: 'tags' },
+            { key: 'sort', labelKey: 'admin.fields.sort', type: 'number', min: 0 },
+            { key: 'visible', labelKey: 'admin.fields.visible', type: 'checkbox' },
         ],
     },
     education: {
-        label: 'Formation',
-        singular: 'formation',
+        labelKey: 'admin.content.education.label',
+        singularKey: 'admin.content.education.singular',
         primary: 'school',
-        hint: 'La timeline de la section « Formation ».',
+        hintKey: 'admin.content.education.hint',
         fields: [
-            { key: 'period', label: 'Période', type: 'text', required: true, placeholder: '2018 – 2020' },
-            { key: 'school', label: 'Établissement', type: 'text', required: true },
-            { key: 'degree', label: 'Diplôme', type: 'text', required: true },
-            { key: 'description', label: 'Description', type: 'textarea' },
-            { key: 'sort', label: 'Ordre', type: 'number', min: 0 },
-            { key: 'visible', label: 'Visible sur le site', type: 'checkbox' },
+            {
+                key: 'period',
+                labelKey: 'admin.fields.period',
+                type: 'text',
+                required: true,
+                placeholder: '2018 – 2020',
+            },
+            { key: 'school', labelKey: 'admin.fields.school', type: 'text', required: true },
+            { key: 'degree', labelKey: 'admin.fields.degree', type: 'text', required: true },
+            { key: 'description', labelKey: 'admin.fields.description', type: 'textarea' },
+            { key: 'sort', labelKey: 'admin.fields.sort', type: 'number', min: 0 },
+            { key: 'visible', labelKey: 'admin.fields.visible', type: 'checkbox' },
         ],
     },
 }

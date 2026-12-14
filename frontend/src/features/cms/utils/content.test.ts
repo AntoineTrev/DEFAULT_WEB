@@ -24,14 +24,14 @@ describe('validateContactInput', () => {
 
     it('requires every field', () => {
         const errors = validateContactInput({ name: ' ', email: '', message: '' })
-        expect(errors.name).toBe('Le nom est requis.')
-        expect(errors.email).toBe("L'email est requis.")
-        expect(errors.message).toBe('Le message est requis.')
+        expect(errors.name?.key).toBe('portfolio.contact.errors.nameRequired')
+        expect(errors.email?.key).toBe('portfolio.contact.errors.emailRequired')
+        expect(errors.message?.key).toBe('portfolio.contact.errors.messageRequired')
     })
 
     it('rejects malformed emails', () => {
         const errors = validateContactInput({ name: 'Alex', email: 'nope', message: 'Bonjour' })
-        expect(errors.email).toBe("L'email n'est pas valide.")
+        expect(errors.email?.key).toBe('portfolio.contact.errors.emailInvalid')
     })
 
     it('rejects values longer than the PocketBase fields', () => {
@@ -40,8 +40,10 @@ describe('validateContactInput', () => {
             email: 'alex@example.com',
             message: 'm'.repeat(5001),
         })
-        expect(errors.name).toContain('120')
-        expect(errors.message).toContain('5000')
+        expect(errors.name?.key).toBe('portfolio.contact.errors.nameTooLong')
+        expect(errors.name?.params?.max).toBe(120)
+        expect(errors.message?.key).toBe('portfolio.contact.errors.messageTooLong')
+        expect(errors.message?.params?.max).toBe(5000)
     })
 })
 

@@ -16,7 +16,7 @@
                 <label
                     :for="`field-${field.key}`"
                     class="content-editor__label">
-                    {{ field.label }}
+                    {{ t(field.labelKey) }}
                     <span
                         v-if="field.required"
                         class="content-editor__required">
@@ -66,14 +66,14 @@
             <div class="content-editor__actions">
                 <Button
                     type="button"
-                    label="Annuler"
+                    :label="t('common.cancel')"
                     severity="secondary"
                     outlined
                     @click="close" />
                 <Button
                     type="submit"
-                    label="Enregistrer"
-                    icon="pi pi-check"
+                    :label="t('common.save')"
+                    icon="fa-solid fa-check"
                     :loading="saving" />
             </div>
         </form>
@@ -82,6 +82,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import Button from 'primevue/button'
 import Checkbox from 'primevue/checkbox'
 import Dialog from 'primevue/dialog'
@@ -93,6 +94,8 @@ import { CONTENT_CONFIG } from '../config'
 import { createContent, updateContent } from '../services/cms.service'
 import type { ContentCollection, ContentRecord } from '../types'
 import { formatLines, formatTags, parseLines, parseTags } from '../utils/content'
+
+const { t } = useI18n()
 
 const props = defineProps<{
     visible: boolean
@@ -106,7 +109,11 @@ const emit = defineEmits<{
 }>()
 
 const config = computed(() => CONTENT_CONFIG[props.collection])
-const dialogTitle = computed(() => `${props.record ? 'Modifier' : 'Ajouter'} une ${config.value.singular}`)
+const dialogTitle = computed(() =>
+    t(props.record ? 'admin.content.editTitle' : 'admin.content.addTitle', {
+        item: t(config.value.singularKey),
+    }),
+)
 
 const form = ref<Record<string, unknown>>({})
 const error = ref('')
@@ -154,7 +161,7 @@ async function save() {
     error.value = ''
     for (const field of config.value.fields) {
         if (field.required && !stringValue(field.key).trim()) {
-            error.value = `Le champ « ${field.label} » est requis.`
+            error.value = t('admin.content.required', { field: t(field.labelKey) })
             return
         }
     }
@@ -178,7 +185,7 @@ async function save() {
         emit('saved')
         emit('update:visible', false)
     } catch {
-        error.value = "L'enregistrement a échoué. Vérifiez les champs et réessayez."
+        error.value = t('admin.content.saveError')
     } finally {
         saving.value = false
     }

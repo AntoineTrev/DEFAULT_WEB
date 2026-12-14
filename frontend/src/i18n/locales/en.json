@@ -4,7 +4,9 @@
         "refresh": "Refresh",
         "cancel": "Cancel",
         "save": "Save",
-        "delete": "Delete"
+        "delete": "Delete",
+        "yes": "Yes",
+        "no": "No"
     },
     "nav": {
         "home": "Home",
@@ -31,6 +33,8 @@
         "name": "Name",
         "signIn": "Sign in",
         "signingIn": "Signing in...",
+        "or": "or",
+        "ssoWith": "Sign in with {provider}",
         "failed": "Invalid email or password.",
         "blocked": "This account is blocked. Contact an administrator.",
         "register": "Create account",
@@ -100,5 +104,175 @@
         "title": "Welcome",
         "subtitle": "Manage the accounts stored in PocketBase.",
         "viewUsers": "View users"
+    },
+    "admin": {
+        "title": "Administration",
+        "subtitle": "Manage portfolio content, public profile, and received messages.",
+        "viewSite": "View site",
+        "refresh": "Refresh",
+        "actions": "Actions",
+        "deleteConfirmTitle": "Confirm deletion",
+        "deleteConfirmBody": "Delete \"{name}\"? This action cannot be undone.",
+        "tabs": {
+            "messages": "Messages",
+            "profile": "Profile",
+            "content": "Content"
+        },
+        "messages": {
+            "title": "Received messages",
+            "refresh": "Refresh messages",
+            "empty": "No messages yet.",
+            "name": "Name",
+            "email": "Email",
+            "message": "Message",
+            "receivedAt": "Received at",
+            "status": "Status",
+            "read": "Read",
+            "unreadLabel": "Unread",
+            "markRead": "Mark as read",
+            "markUnread": "Mark as unread",
+            "delete": "Delete message from {name}",
+            "deleteConfirm": "Delete the message from \"{name}\"? This action cannot be undone.",
+            "unread": "{count} unread",
+            "loadError": "Unable to load messages.",
+            "updateError": "Unable to update message status.",
+            "deleteError": "Deletion failed."
+        },
+        "profile": {
+            "title": "Public profile",
+            "greeting": "Greeting",
+            "displayName": "Display name",
+            "tagline": "Tagline",
+            "bio": "Bio",
+            "email": "Public email",
+            "location": "Location",
+            "availability": "Availability",
+            "cvUrl": "CV link",
+            "github": "GitHub",
+            "linkedin": "LinkedIn",
+            "twitter": "Twitter / X",
+            "photoUrl": "Photo URL",
+            "yearsExperience": "Years of experience",
+            "projectsCount": "Projects completed",
+            "photoUpload": "Change photo",
+            "photoHint": "JPG, PNG, WEBP or GIF, 5 MB max.",
+            "photoNeedSave": "Save the profile first.",
+            "save": "Save profile",
+            "saved": "Profile saved.",
+            "loadError": "Unable to load profile.",
+            "saveError": "Saving the profile failed.",
+            "nameRequired": "Display name is required.",
+            "photoSaved": "Photo updated.",
+            "photoError": "Photo upload failed."
+        },
+        "content": {
+            "add": "Add {item}",
+            "edit": "Edit {name}",
+            "delete": "Delete {name}",
+            "addTitle": "Add {item}",
+            "editTitle": "Edit {item}",
+            "empty": "No entries yet. Add one to show it on the site.",
+            "required": "The field \"{field}\" is required.",
+            "saveError": "Save failed. Check the fields and try again.",
+            "deleteError": "Deletion failed.",
+            "technologies": {
+                "label": "Technologies",
+                "singular": "technology",
+                "hint": "Chips shown at the top of the skills section."
+            },
+            "skills": {
+                "label": "Skills",
+                "singular": "skill",
+                "hint": "Detailed cards with level and bullet points."
+            },
+            "experiences": {
+                "label": "Experiences",
+                "singular": "experience",
+                "hint": "The experience timeline."
+            },
+            "education": {
+                "label": "Education",
+                "singular": "education",
+                "hint": "The education timeline."
+            }
+        },
+        "fields": {
+            "name": "Name",
+            "icon": "Font Awesome icon",
+            "sort": "Order",
+            "visible": "Visible on site",
+            "title": "Title",
+            "badge": "Badge",
+            "level": "Level (0-100)",
+            "bullets": "Bullet points (one per line)",
+            "period": "Period",
+            "role": "Role",
+            "company": "Company",
+            "description": "Description",
+            "tags": "Technologies (comma-separated)",
+            "school": "School",
+            "degree": "Degree"
+        }
+    },
+    "portfolio": {
+        "hero": {
+            "viewCv": "View my CV",
+            "downloadCv": "Download CV",
+            "contactMe": "Contact me",
+            "photoAlt": "Profile photo of {name}"
+        },
+        "skills": {
+            "title": "Skills",
+            "level": "Level"
+        },
+        "experience": {
+            "title": "Experience"
+        },
+        "education": {
+            "title": "Education"
+        },
+        "interests": {
+            "title": "Interests",
+            "items": {
+                "basketball": "Basketball",
+                "it": "Computing",
+                "trekking": "Trekking",
+                "boardGames": "Board games",
+                "movies": "Movies / TV shows",
+                "videoGames": "Video games"
+            }
+        },
+        "contact": {
+            "title": "Contact",
+            "name": "Name",
+            "email": "Email",
+            "message": "Message",
+            "namePlaceholder": "Your name",
+            "emailPlaceholder": "you@example.com",
+            "messagePlaceholder": "Your message…",
+            "send": "Send",
+            "success": "Thank you! Your message has been sent. I'll get back to you soon.",
+            "error": "Sending failed. You can also contact me directly by email.",
+            "location": "Location",
+            "errors": {
+                "nameRequired": "Name is required.",
+                "nameTooLong": "Name cannot exceed {max} characters.",
+                "emailRequired": "Email is required.",
+                "emailInvalid": "Email is not valid.",
+                "emailTooLong": "Email cannot exceed {max} characters.",
+                "messageRequired": "Message is required.",
+                "messageTooLong": "Message cannot exceed {max} characters."
+            },
+            "website": "Website"
+        }
+    },
+    "notFound": {
+        "code": "404",
+        "eyebrow": "Page not found",
+        "title": "Looks like you're lost.",
+        "text": "The page you're looking for doesn't exist, was moved, or the address is incorrect.",
+        "home": "Back to home",
+        "contact": "Contact me",
+        "hint": "You can also use the navigation at the top to find your way."
     }
 }
