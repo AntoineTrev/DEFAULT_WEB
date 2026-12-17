@@ -548,6 +548,7 @@ function desiredOAuth2Config() {
             id: "",
             name: "name",
             username: "",
+            email: "email",
             avatarURL: "",
         },
         providers: [
