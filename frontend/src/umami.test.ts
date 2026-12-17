@@ -34,7 +34,8 @@ describe('loadUmami', () => {
         loadUmami()
 
         const script = document.head.querySelector<HTMLScriptElement>(scriptSelector)
-        expect(script?.getAttribute('src')).toBe('https://analytics.test/script.js?website=site-42')
+        expect(script?.getAttribute('src')).toBe('https://analytics.test/script.js')
+        expect(script?.dataset.websiteId).toBe('site-42')
         expect(script?.defer).toBe(true)
     })
 })

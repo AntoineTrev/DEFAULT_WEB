@@ -4,7 +4,8 @@ export function loadUmami(): void {
     const scriptUrl = import.meta.env.VITE_UMAMI_SCRIPT_URL
     if (!websiteId || !scriptUrl) return
     const script = document.createElement('script')
-    script.src = `${scriptUrl}?website=${websiteId}`
     script.defer = true
+    script.src = scriptUrl
+    script.dataset.websiteId = websiteId
     document.head.append(script)
 }
