@@ -31,6 +31,7 @@ async function mountNavbar() {
 describe('AppNavbar', () => {
     beforeEach(() => {
         localStorage.clear()
+        localStorage.setItem('app.locale', 'en')
         document.documentElement.classList.remove('dark-mode')
         document.documentElement.lang = 'en'
         i18n.global.locale.value = 'en'

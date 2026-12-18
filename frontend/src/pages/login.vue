@@ -67,12 +67,6 @@
                         @click="loginWithSSO" />
                 </form>
             </template>
-            <template #footer>
-                <p class="auth-links">
-                    {{ t('auth.noAccount') }}
-                    <RouterLink to="/register">{{ t('auth.register') }}</RouterLink>
-                </p>
-            </template>
         </Card>
     </main>
 </template>
@@ -80,7 +74,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { RouterLink, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import Button from 'primevue/button'
 import Card from 'primevue/card'
 import Divider from 'primevue/divider'

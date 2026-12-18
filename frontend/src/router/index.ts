@@ -3,8 +3,8 @@ import { routes } from 'vue-router/auto-routes'
 import { useAuthStore } from '@/features/auth/stores/auth'
 import { pb } from '@/services/pocketbase'
 
-const PUBLIC_PATHS = new Set(['/', '/login', '/register'])
-const GUEST_ONLY_PATHS = new Set(['/login', '/register'])
+const PUBLIC_PATHS = new Set(['/', '/login'])
+const GUEST_ONLY_PATHS = new Set(['/login'])
 const ADMIN_PATHS = new Set(['/users', '/admin'])
 
 export const router = createRouter({
@@ -13,6 +13,10 @@ export const router = createRouter({
 })
 
 router.beforeEach(async to => {
+    if (to.path === '/register') {
+        return { path: '/login' }
+    }
+
     const auth = useAuthStore()
 
     if (pb.authStore.token) {

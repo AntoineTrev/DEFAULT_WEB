@@ -6,30 +6,30 @@ import { useLocaleStore } from './locale'
 describe('locale store', () => {
     beforeEach(() => {
         localStorage.clear()
-        document.documentElement.lang = 'en'
-        i18n.global.locale.value = 'en'
+        document.documentElement.lang = 'fr'
+        i18n.global.locale.value = 'fr'
         setActivePinia(createPinia())
     })
 
-    it('uses English by default', () => {
+    it('uses French by default', () => {
         const store = useLocaleStore()
-        expect(store.locale).toBe('en')
-        expect(document.documentElement.lang).toBe('en')
+        expect(store.locale).toBe('fr')
+        expect(document.documentElement.lang).toBe('fr')
     })
 
     it('switches language, i18n locale and html lang', () => {
         const store = useLocaleStore()
-        store.setLocale('fr')
-        expect(store.locale).toBe('fr')
-        expect(i18n.global.locale.value).toBe('fr')
-        expect(document.documentElement.lang).toBe('fr')
-        expect(localStorage.getItem('app.locale')).toBe('fr')
+        store.setLocale('en')
+        expect(store.locale).toBe('en')
+        expect(i18n.global.locale.value).toBe('en')
+        expect(document.documentElement.lang).toBe('en')
+        expect(localStorage.getItem('app.locale')).toBe('en')
     })
 
     it('restores the stored locale and rejects unknown values', () => {
-        localStorage.setItem('app.locale', 'fr')
-        expect(useLocaleStore().locale).toBe('fr')
+        localStorage.setItem('app.locale', 'en')
+        expect(useLocaleStore().locale).toBe('en')
         useLocaleStore().setLocale('de')
-        expect(i18n.global.locale.value).toBe('fr')
+        expect(i18n.global.locale.value).toBe('en')
     })
 })

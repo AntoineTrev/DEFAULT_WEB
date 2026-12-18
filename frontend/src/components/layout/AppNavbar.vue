@@ -165,10 +165,17 @@ function logout(): void {
                 <Button
                     v-else-if="!isLoginPage"
                     type="button"
-                    class="app-navbar__login"
-                    :label="t('nav.login')"
-                    icon="fa-solid fa-right-to-bracket"
-                    @click="router.push({ path: '/login' })" />
+                    severity="secondary"
+                    text
+                    rounded
+                    class="app-navbar__icon"
+                    :aria-label="t('nav.login')"
+                    :title="t('nav.login')"
+                    @click="router.push({ path: '/login' })">
+                    <i
+                        class="fa-solid fa-right-to-bracket"
+                        aria-hidden="true" />
+                </Button>
             </nav>
         </div>
     </header>
@@ -210,11 +217,7 @@ function logout(): void {
 }
 
 .app-navbar__language {
-    width: 5.5rem;
-
-    @media (min-width: 768px) {
-        width: 7rem;
-    }
+    width: 4.5rem;
 }
 
 .app-navbar__user {

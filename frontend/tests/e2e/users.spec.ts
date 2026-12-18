@@ -41,17 +41,17 @@ test('lists users returned by the admin gateway', async ({ page }) => {
     await mockAdminApi(page, users)
     await openUsers(page)
 
-    await expect(page.getByRole('heading', { name: 'Users' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Utilisateurs' })).toBeVisible()
     await expect(page.getByRole('cell', { name: 'Alice', exact: true })).toBeVisible()
     await expect(page.getByRole('cell', { name: 'bob@example.com' })).toBeVisible()
-    await expect(page.getByRole('cell', { name: 'Blocked' })).toBeVisible()
+    await expect(page.getByRole('cell', { name: 'Bloqué' })).toBeVisible()
 })
 
 test('shows the empty state when the gateway returns no users', async ({ page }) => {
     await mockAdminApi(page, [])
     await openUsers(page)
 
-    await expect(page.getByText('No users found.')).toBeVisible()
+    await expect(page.getByText('Aucun utilisateur trouvé.')).toBeVisible()
 })
 
 test('blocks a user through the gateway with the admin token', async ({ page }) => {
@@ -61,8 +61,8 @@ test('blocks a user through the gateway with the admin token', async ({ page }) 
     const request = page.waitForRequest(
         req => req.url().includes('/admin-api/users/u1/blocked') && req.method() === 'PATCH',
     )
-    await page.getByRole('row').filter({ hasText: 'Alice' }).getByRole('button', { name: 'Block' }).click()
-    await page.getByRole('dialog').getByRole('button', { name: 'Block' }).click()
+    await page.getByRole('row').filter({ hasText: 'Alice' }).getByRole('button', { name: 'Bloquer' }).click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Bloquer' }).click()
 
     const patch = await request
     expect(await patch.postDataJSON()).toEqual({ blocked: true })
@@ -73,5 +73,5 @@ test('shows a permission error when the gateway refuses the request', async ({ p
     await mockAdminApi(page, [], 403)
     await openUsers(page)
 
-    await expect(page.getByText('You do not have permission to perform this action.')).toBeVisible()
+    await expect(page.getByText("Vous n'avez pas la permission d'effectuer cette action.")).toBeVisible()
 })

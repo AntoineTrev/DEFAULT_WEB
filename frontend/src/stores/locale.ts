@@ -6,12 +6,12 @@ export const SUPPORTED_LOCALES = ['en', 'fr'] as const
 export type AppLocale = (typeof SUPPORTED_LOCALES)[number]
 
 export const LOCALE_OPTIONS: { value: AppLocale; label: string }[] = [
-    { value: 'en', label: 'English' },
-    { value: 'fr', label: 'Français' },
+    { value: 'fr', label: 'FR' },
+    { value: 'en', label: 'EN' },
 ]
 
 const STORAGE_KEY = 'app.locale'
-const DEFAULT_LOCALE: AppLocale = 'en'
+const DEFAULT_LOCALE: AppLocale = 'fr'
 
 function isAppLocale(value: unknown): value is AppLocale {
     return typeof value === 'string' && (SUPPORTED_LOCALES as readonly string[]).includes(value)

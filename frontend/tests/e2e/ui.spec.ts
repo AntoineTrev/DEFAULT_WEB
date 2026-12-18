@@ -6,7 +6,7 @@ test('persists and toggles the dark theme', async ({ page }) => {
     await page.goto('/login')
 
     await expect(page.locator('html')).toHaveClass(/dark-mode/)
-    await page.getByRole('button', { name: 'Switch to light mode' }).click()
+    await page.getByRole('button', { name: 'Passer en mode clair' }).click()
     await expect(page.locator('html')).not.toHaveClass(/dark-mode/)
     expect(await page.evaluate(() => localStorage.getItem('app.theme'))).toBe('light')
 })
@@ -21,11 +21,11 @@ test('restores French from local storage', async ({ page }) => {
 
 test('opens the release notes from the navigation bar', async ({ page }) => {
     await page.goto('/login')
-    await page.getByRole('button', { name: 'Show release notes' }).click()
+    await page.getByRole('button', { name: 'Afficher les notes de version' }).click()
 
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
-    await expect(dialog.getByText('Bilingual interface and dark mode')).toBeVisible()
+    await expect(dialog.getByText('Interface bilingue et mode sombre')).toBeVisible()
 })
 
 test('changes the account password', async ({ page }) => {
@@ -42,10 +42,10 @@ test('changes the account password', async ({ page }) => {
     await page.locator('#current-password').fill('old-password')
     await page.locator('#new-password').fill('new-password')
     await page.locator('#confirm-password').fill('new-password')
-    await page.getByRole('button', { name: 'Save' }).click()
+    await page.getByRole('button', { name: 'Enregistrer' }).click()
 
     expect((await request).postDataJSON()).toMatchObject({ oldPassword: 'old-password', password: 'new-password' })
-    await expect(page.getByText('Changes saved successfully.')).toBeVisible()
+    await expect(page.getByText('Modifications enregistrées avec succès.')).toBeVisible()
 })
 
 test('requests an email change', async ({ page }) => {
@@ -58,10 +58,10 @@ test('requests an email change', async ({ page }) => {
 
     const request = page.waitForRequest(req => req.url().includes('/request-email-change') && req.method() === 'POST')
     await page.locator('#new-email').fill('new@example.com')
-    await page.getByRole('button', { name: 'Save' }).click()
+    await page.getByRole('button', { name: 'Enregistrer' }).click()
 
     expect((await request).postDataJSON()).toEqual({ newEmail: 'new@example.com' })
-    await expect(page.getByText('Changes saved successfully.')).toBeVisible()
+    await expect(page.getByText('Modifications enregistrées avec succès.')).toBeVisible()
 })
 
 test('changes the displayed name', async ({ page }) => {
@@ -75,8 +75,8 @@ test('changes the displayed name', async ({ page }) => {
     await page.goto('/settings/username')
 
     await page.locator('#new-name').fill('Renamed')
-    await page.getByRole('button', { name: 'Save' }).click()
+    await page.getByRole('button', { name: 'Enregistrer' }).click()
 
-    await expect(page.getByText('Changes saved successfully.')).toBeVisible()
-    await expect(page.getByRole('button', { name: 'User menu: Renamed' })).toBeVisible()
+    await expect(page.getByText('Modifications enregistrées avec succès.')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Menu utilisateur : Renamed' })).toBeVisible()
 })

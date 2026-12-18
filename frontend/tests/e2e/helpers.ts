@@ -55,7 +55,7 @@ export async function signIn(page: Page, identity = 'admin@example.com'): Promis
     await page.goto('/login')
     await page.locator('#identity').fill(identity)
     await page.locator('#password').fill('secret')
-    await page.getByRole('button', { name: 'Sign in' }).click()
+    await page.getByRole('button', { name: 'Se connecter' }).click()
 }
 
 export const cmsProfile = {
