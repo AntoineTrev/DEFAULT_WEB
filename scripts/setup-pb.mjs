@@ -151,7 +151,7 @@ const CMS_SEED = {
             tagline:
                 "Développeur web motivé, curieux et orienté back-end / API. J'aime apprendre de nouvelles façons de faire et transformer les besoins concrets en solutions fiables.",
             bio: "Développeur web avec une expérience en alternance chez Cloud Temple et SRA Ouest, et un parcours en conception d'applications, d'API et d'interfaces web. Habitué au travail en autonomie comme en équipe, je m'appuie sur la veille technologique pour rester à jour sur les bonnes pratiques.",
-            photoUrl: "/photo_antoine.jpeg",
+            photoUrl: "https://antoinetrevel.fr/photo_antoine.jpeg",
             email: "trevel.antoine@gmail.com",
             location: "Caen, France",
             availability: "Actuellement developpeur web fullstack",
