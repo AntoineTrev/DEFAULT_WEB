@@ -18,14 +18,15 @@ defineProps<{
 </script>
 
 <style scoped>
-:deep(.section-divider.p-divider) {
-    margin: 8px 0;
+.section-divider.p-divider {
+    margin: var(--p-space-2) 0;
+    --p-divider-content-background: var(--p-app-surface);
 }
-:deep(.section-divider.p-divider .p-divider-content) {
-    background: transparent;
+.section-divider :deep(.p-divider-content) {
+    background: var(--p-app-surface);
 }
 .divider-icon {
-    color: #15803d;
+    color: var(--p-app-accent);
     font-size: 28px;
 }
 </style>

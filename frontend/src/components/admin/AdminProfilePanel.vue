@@ -234,12 +234,12 @@ defineExpose({ load })
 .admin-form {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--p-space-4);
 }
 .admin-form__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: var(--p-space-4);
 }
 .admin-field {
     display: flex;
@@ -256,7 +256,7 @@ defineExpose({ load })
 .admin-photo {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: var(--p-space-4);
 }
 .admin-photo__avatar {
     width: 5rem;
@@ -290,7 +290,7 @@ defineExpose({ load })
 .admin-form__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--p-space-2);
 }
 @media (max-width: 640px) {
     .admin-form__grid {

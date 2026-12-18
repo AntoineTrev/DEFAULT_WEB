@@ -152,20 +152,6 @@
                             </div>
                         </div>
                     </div>
-                    <svg
-                        class="contact-hills"
-                        viewBox="0 0 400 120"
-                        aria-hidden="true"
-                        preserveAspectRatio="none">
-                        <path
-                            d="M0,120 L0,80 Q60,40 120,70 Q180,100 240,60 Q320,20 400,50 L400,120 Z"
-                            fill="#BBF7D0"
-                            opacity="0.8" />
-                        <path
-                            d="M0,120 L0,95 Q80,65 160,90 Q240,115 320,80 Q360,65 400,75 L400,120 Z"
-                            fill="#86EFAC"
-                            opacity="0.7" />
-                    </svg>
                 </template>
             </Card>
         </div>
@@ -235,7 +221,7 @@ async function onSubmit() {
 
 <style scoped>
 .section-block {
-    padding: 24px 0;
+    padding: var(--p-space-6) 0;
 }
 .section-title {
     display: flex;
@@ -243,41 +229,41 @@ async function onSubmit() {
     gap: 10px;
     font-size: 22px;
     font-weight: 700;
-    color: #14532d;
-    margin: 0 0 20px;
+    color: var(--p-app-on-surface);
+    margin: 0 0 var(--p-space-5);
 }
 .section-title-icon {
-    color: #15803d;
+    color: var(--p-app-accent);
     font-size: 22px;
 }
 .contact-grid {
     display: grid;
     grid-template-columns: 1.8fr 1fr;
-    gap: 24px;
+    gap: var(--p-space-6);
 }
 :deep(.contact-form-card.p-card),
 :deep(.contact-info-card.p-card) {
-    border-radius: 16px;
+    border-radius: var(--p-radius-lg);
     border: none;
-    box-shadow: 0 4px 14px rgba(21, 128, 61, 0.08);
+    box-shadow: 0 var(--p-space-1) 14px rgba(62, 146, 114, 0.08);
 }
 :deep(.contact-form-card .p-card-body),
 :deep(.contact-form-card .p-card-content),
 :deep(.contact-info-card .p-card-body),
 :deep(.contact-info-card .p-card-content) {
-    padding: 20px;
+    padding: var(--p-space-5);
 }
 .contact-form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 16px;
+    gap: var(--p-space-4);
+    margin-bottom: var(--p-space-4);
 }
 .form-field {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-bottom: 16px;
+    margin-bottom: var(--p-space-4);
 }
 .contact-form-row .form-field {
     margin-bottom: 0;
@@ -285,25 +271,25 @@ async function onSubmit() {
 .form-label {
     font-size: 13px;
     font-weight: 600;
-    color: #1f2937;
+    color: var(--p-app-on-surface);
 }
 .required {
     color: #dc2626;
 }
 :deep(.form-input.p-inputtext),
 :deep(.form-textarea.p-textarea) {
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
+    border: 1px solid var(--p-app-accent-border);
+    border-radius: var(--p-radius-md);
     font-size: 14px;
 }
 :deep(.form-input.p-inputtext:focus),
 :deep(.form-textarea.p-textarea:focus) {
-    border-color: #15803d;
-    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.2);
+    border-color: var(--p-app-accent);
+    box-shadow: 0 0 0 3px rgba(62, 146, 114, 0.2);
 }
 .form-error {
     color: #dc2626;
-    font-size: 12px;
+    font-size: var(--p-font-size-xs);
 }
 .contact-honeypot {
     position: absolute;
@@ -313,21 +299,21 @@ async function onSubmit() {
     overflow: hidden;
 }
 .contact-feedback {
-    margin-bottom: 16px;
+    margin-bottom: var(--p-space-4);
 }
 :deep(.btn-submit.p-button) {
-    background: #15803d;
+    background: var(--p-palette-foret-1);
     border: none;
-    color: #fff;
-    border-radius: 9999px;
-    padding: 0.75rem 1.5rem;
+    color: var(--p-palette-ciel-blanc);
+    border-radius: var(--p-radius-full);
+    padding: var(--p-space-3) var(--p-space-6);
     font-weight: 600;
     width: 100%;
     justify-content: center;
     transition: all 200ms ease;
 }
 :deep(.btn-submit.p-button:hover) {
-    background: #166534;
+    background: var(--p-palette-foret-2);
     transform: translateY(-1px);
 }
 .btn-fa-icon {
@@ -338,34 +324,34 @@ async function onSubmit() {
     overflow: hidden;
 }
 :deep(.contact-info-card.p-card) {
-    background: linear-gradient(180deg, #f1f8f2 0%, #e3f2e6 100%);
+    background: linear-gradient(180deg, var(--p-app-surface) 0%, var(--p-app-surface-muted) 100%);
 }
 .contact-info-content {
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--p-space-5);
 }
 .contact-info-item {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--p-space-3);
 }
 .contact-info-icon {
-    color: #15803d;
-    font-size: 20px;
+    color: var(--p-app-accent);
+    font-size: var(--p-font-size-lg);
     margin-top: 2px;
     width: 22px;
     text-align: center;
 }
 .contact-info-title {
     font-weight: 600;
-    color: #14532d;
+    color: var(--p-app-on-surface);
     margin-bottom: 2px;
 }
 .contact-info-text {
-    color: #374151;
+    color: var(--p-app-on-surface-muted);
     font-size: 14px;
     word-break: break-word;
 }
@@ -374,15 +360,7 @@ async function onSubmit() {
 }
 .contact-info-link:hover {
     text-decoration: underline;
-    color: #15803d;
-}
-.contact-hills {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 120px;
+    color: var(--p-app-accent);
 }
 @media (max-width: 768px) {
     .contact-grid {

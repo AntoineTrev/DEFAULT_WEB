@@ -154,7 +154,7 @@ onMounted(load)
     display: flex;
     justify-content: center;
     min-height: 100vh;
-    padding: 2rem 1rem;
+    padding: var(--p-space-8) var(--p-space-4);
     background: var(--p-surface-50, #f8fafc);
 }
 
@@ -166,16 +166,16 @@ onMounted(load)
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: var(--p-space-4);
 }
 
 h1 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: var(--p-font-size-xl);
 }
 
 .empty {
-    padding: 1rem;
+    padding: var(--p-space-4);
     text-align: center;
     color: var(--p-text-muted-color, #64748b);
 }

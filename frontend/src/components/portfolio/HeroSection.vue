@@ -66,20 +66,6 @@
                     shape="circle"
                     class="hero-avatar"
                     :aria-label="t('portfolio.hero.photoAlt', { name: profile.displayName })" />
-                <svg
-                    class="hero-sparkles"
-                    viewBox="0 0 60 60"
-                    aria-hidden="true">
-                    <path
-                        d="M30 2 L32 22 L30 26 L28 22 Z"
-                        fill="#16A34A" />
-                    <path
-                        d="M2 30 L22 28 L26 30 L22 32 Z"
-                        fill="#16A34A" />
-                    <path
-                        d="M58 30 L38 28 L34 30 L38 32 Z"
-                        fill="#16A34A" />
-                </svg>
                 <i
                     class="fa-solid fa-leaf hero-leaf-deco"
                     aria-hidden="true" />
@@ -113,80 +99,80 @@ defineEmits<{
 .hero-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 32px;
+    gap: var(--p-space-8);
     align-items: center;
-    padding: 32px 0;
+    padding: var(--p-space-8) 0;
 }
 .hero-greeting {
     font-size: 28px;
     font-weight: 500;
-    color: #14532d;
-    margin: 0 0 4px;
+    color: var(--p-app-on-surface);
+    margin: 0 0 var(--p-space-1);
 }
 .hero-name {
     font-size: 44px;
     font-weight: 800;
-    color: #15803d;
+    color: var(--p-app-accent);
     line-height: 1.1;
-    margin: 0 0 12px;
+    margin: 0 0 var(--p-space-3);
 }
 .hero-desc {
-    font-size: 16px;
-    color: #4b5563;
+    font-size: var(--p-font-size-base);
+    color: var(--p-app-on-surface-muted);
     max-width: 460px;
-    margin: 0 0 16px;
+    margin: 0 0 var(--p-space-4);
     line-height: 1.6;
 }
 .hero-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 18px;
-    margin: 0 0 20px;
+    margin: 0 0 var(--p-space-5);
 }
 .hero-meta-item {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--p-space-2);
     font-size: 13px;
-    color: #4b5563;
+    color: var(--p-app-on-surface-muted);
 }
 .hero-meta-item i {
-    color: #15803d;
+    color: var(--p-app-accent);
 }
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: var(--p-space-3);
 }
 .btn-fa-icon-right {
     margin-left: 6px;
 }
 :deep(.btn-primary-green.p-button) {
-    background: #15803d;
+    background: var(--p-palette-foret-1);
     border: none;
-    color: #fff;
-    border-radius: 9999px;
+    color: var(--p-palette-ciel-blanc);
+    border-radius: var(--p-radius-full);
     padding: 0.65rem 1.3rem;
     font-weight: 600;
     transition: all 200ms ease;
 }
 :deep(.btn-primary-green.p-button:hover) {
-    background: #166534;
+    background: var(--p-palette-foret-2);
     transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(21, 128, 61, 0.25);
+    box-shadow: 0 var(--p-space-1) 10px rgba(62, 146, 114, 0.25);
 }
 :deep(.btn-secondary-white.p-button) {
-    background: #ffffff;
+    background: var(--p-app-surface);
     border: none;
-    color: #14532d;
-    border-radius: 9999px;
+    color: var(--p-app-on-surface);
+    border-radius: var(--p-radius-full);
     padding: 0.65rem 1.3rem;
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px var(--p-space-2) rgba(0, 0, 0, 0.08);
     transition: all 200ms ease;
 }
 :deep(.btn-secondary-white.p-button:hover) {
-    background: #f0fdf4;
+    background: var(--p-app-surface-muted);
     transform: translateY(-1px);
 }
 .hero-right {
@@ -206,7 +192,7 @@ defineEmits<{
     position: absolute;
     width: 150px;
     height: 150px;
-    background: #dcf2e0;
+    background: var(--p-app-surface-muted);
     border-radius: 50%;
     top: -10px;
     right: -10px;
@@ -215,8 +201,8 @@ defineEmits<{
 :deep(.hero-avatar) {
     width: 190px;
     height: 190px;
-    border: 6px solid #fff;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border: 6px solid var(--p-app-surface);
+    box-shadow: 0 var(--p-space-2) var(--p-space-6) rgba(0, 0, 0, 0.12);
     z-index: 1;
 }
 :deep(.hero-avatar img) {
@@ -224,20 +210,12 @@ defineEmits<{
     height: 190px;
     object-fit: cover;
 }
-.hero-sparkles {
-    position: absolute;
-    width: 60px;
-    height: 60px;
-    top: 0;
-    left: -10px;
-    z-index: 2;
-}
 .hero-leaf-deco {
     position: absolute;
     bottom: 0;
     right: 0;
     font-size: 48px;
-    color: #15803d;
+    color: var(--p-app-accent);
     transform: rotate(20deg);
     z-index: 2;
 }
@@ -262,7 +240,7 @@ defineEmits<{
 }
 @media (max-width: 480px) {
     .hero-name {
-        font-size: 32px;
+        font-size: var(--p-font-size-2xl);
     }
     .hero-greeting {
         font-size: 22px;

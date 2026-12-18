@@ -198,7 +198,7 @@ defineExpose({ load })
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: var(--p-space-3);
 }
 .admin-card__title > span {
     font-size: 1.15rem;
@@ -207,10 +207,10 @@ defineExpose({ load })
 .admin-card__title-actions {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--p-space-2);
 }
 .admin-empty {
-    padding: 1.5rem;
+    padding: var(--p-space-6);
     text-align: center;
     color: var(--p-text-muted-color);
 }
@@ -225,7 +225,7 @@ defineExpose({ load })
 .admin-row-actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--p-space-2);
     flex-wrap: nowrap;
 }
 </style>

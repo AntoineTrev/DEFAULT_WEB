@@ -21,7 +21,7 @@ const isHome = computed(() => route.path === '/')
 
 <style scoped>
 .app-main {
-    padding: 1.5rem;
+    padding: var(--p-space-6);
     max-width: 1200px;
     margin: 0 auto;
 }

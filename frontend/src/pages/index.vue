@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watchEffect } from 'vue'
 import { usePortfolioContent } from '@/features/cms/composables/usePortfolioContent'
 import { profilePhotoUrl } from '@/features/cms/services/cms.service'
 import { initials } from '@/features/cms/utils/content'
@@ -50,6 +50,10 @@ const { profile, technologies, skills, experiences, education } = usePortfolioCo
 const photo = computed(() => profilePhotoUrl(profile.value))
 const avatarLabel = computed(() => initials(profile.value.displayName))
 
+watchEffect(() => {
+    document.title = profile.value.displayName || 'Antoine Trevel'
+})
+
 function scrollToContact() {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
 }
@@ -66,22 +70,24 @@ function openCv() {
 <style scoped>
 .portfolio-page {
     min-height: 100vh;
-    background: linear-gradient(180deg, #f4faf5 0%, #ffffff 40%, #eef7f0 100%);
-    padding: 24px 16px 40px;
+    background: linear-gradient(180deg, var(--p-app-page) 0%, var(--p-app-page) 40%, var(--p-app-page-end) 100%);
+    padding: var(--p-space-6) var(--p-space-4) 40px;
 }
 .portfolio-shell {
+    --footer-art-height: min(320px, calc((100vw - var(--p-space-6) - var(--p-space-6)) / 3));
+
     position: relative;
     max-width: 960px;
     margin: 0 auto;
-    background: #ffffff;
-    border-radius: 24px;
-    box-shadow: 0 4px 14px rgba(21, 128, 61, 0.08);
-    padding: 0 24px 160px;
+    background: var(--p-app-surface);
+    border-radius: var(--p-radius-xl);
+    box-shadow: 0 var(--p-space-1) 14px rgba(62, 146, 114, 0.08);
+    padding: 0 var(--p-space-6) var(--footer-art-height);
     overflow: hidden;
 }
 @media (max-width: 480px) {
     .portfolio-shell {
-        padding: 0 16px 160px;
+        padding: 0 var(--p-space-4) var(--footer-art-height);
     }
 }
 </style>

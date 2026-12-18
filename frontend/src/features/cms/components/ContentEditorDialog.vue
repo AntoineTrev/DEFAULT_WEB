@@ -200,7 +200,7 @@ function close() {
 .content-editor__form {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--p-space-4);
 }
 .content-editor__field {
     display: flex;
@@ -217,7 +217,7 @@ function close() {
 .content-editor__actions {
     display: flex;
     justify-content: flex-end;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
+    gap: var(--p-space-2);
+    margin-top: var(--p-space-2);
 }
 </style>

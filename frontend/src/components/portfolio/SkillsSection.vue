@@ -78,7 +78,7 @@ defineProps<{
 
 <style scoped>
 .section-block {
-    padding: 24px 0;
+    padding: var(--p-space-6) 0;
 }
 .section-title {
     display: flex;
@@ -86,88 +86,88 @@ defineProps<{
     gap: 10px;
     font-size: 22px;
     font-weight: 700;
-    color: #14532d;
-    margin: 0 0 20px;
+    color: var(--p-app-on-surface);
+    margin: 0 0 var(--p-space-5);
 }
 .section-title-icon {
-    color: #15803d;
+    color: var(--p-app-accent);
     font-size: 22px;
 }
 .skills-chips {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 24px;
+    margin-bottom: var(--p-space-6);
 }
 .skill-chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #e8f5e9;
-    color: #14532d;
+    background: var(--p-app-surface-muted);
+    color: var(--p-app-on-surface);
     font-weight: 500;
-    padding: 8px 16px;
-    border-radius: 9999px;
+    padding: var(--p-space-2) var(--p-space-4);
+    border-radius: var(--p-radius-full);
     font-size: 14px;
 }
 .chip-icon {
-    color: #15803d;
+    color: var(--p-app-accent);
 }
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    gap: var(--p-space-5);
 }
 :deep(.skill-card.p-card) {
-    border-radius: 16px;
-    box-shadow: 0 4px 14px rgba(21, 128, 61, 0.08);
+    border-radius: var(--p-radius-lg);
+    box-shadow: 0 var(--p-space-1) 14px rgba(62, 146, 114, 0.08);
     border: none;
     transition: box-shadow 200ms ease;
 }
 :deep(.skill-card.p-card:hover) {
-    box-shadow: 0 6px 20px rgba(21, 128, 61, 0.15);
+    box-shadow: 0 6px var(--p-space-5) rgba(62, 146, 114, 0.15);
 }
 :deep(.skill-card .p-card-body),
 :deep(.skill-card .p-card-content) {
-    padding: 16px;
+    padding: var(--p-space-4);
 }
 .skill-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: var(--p-space-3);
 }
 .skill-card-title-wrap {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--p-space-2);
 }
 .skill-card-icon {
-    color: #15803d;
-    font-size: 20px;
+    color: var(--p-app-accent);
+    font-size: var(--p-font-size-lg);
 }
 .skill-card-title {
     font-weight: 700;
     font-size: 18px;
-    color: #14532d;
+    color: var(--p-app-on-surface);
 }
 :deep(.skill-tag.p-tag) {
-    background: #e8f5e9;
-    color: #15803d;
-    font-size: 12px;
-    border-radius: 9999px;
-    padding: 4px 10px;
+    background: var(--p-app-surface-muted);
+    color: var(--p-app-accent);
+    font-size: var(--p-font-size-xs);
+    border-radius: var(--p-radius-full);
+    padding: var(--p-space-1) 10px;
 }
 .skill-list {
     list-style: disc;
-    padding-left: 20px;
+    padding-left: var(--p-space-5);
     margin: 0 0 14px;
-    color: #374151;
+    color: var(--p-app-on-surface-muted);
     font-size: 13px;
     line-height: 1.7;
 }
 .skill-list li::marker {
-    color: #15803d;
+    color: var(--p-app-accent);
 }
 .skill-level-row {
     display: flex;
@@ -178,20 +178,20 @@ defineProps<{
 }
 .skill-level-label {
     font-weight: 500;
-    color: #374151;
+    color: var(--p-app-on-surface-muted);
 }
 .skill-level-value {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--p-app-on-surface);
 }
 :deep(.skill-progress.p-progressbar) {
-    height: 8px;
-    border-radius: 9999px;
-    background: #e5e7eb;
+    height: var(--p-space-2);
+    border-radius: var(--p-radius-full);
+    background: var(--p-app-accent-border);
 }
 :deep(.skill-progress .p-progressbar-value) {
-    background: linear-gradient(90deg, #16a34a, #15803d);
-    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--p-palette-montagne-2), var(--p-palette-foret-1));
+    border-radius: var(--p-radius-full);
 }
 @media (max-width: 768px) {
     .skills-grid {

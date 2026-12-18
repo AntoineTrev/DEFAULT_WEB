@@ -42,7 +42,7 @@ const interests = [
 
 <style scoped>
 .section-block {
-    padding: 24px 0;
+    padding: var(--p-space-6) 0;
 }
 .section-title {
     display: flex;
@@ -50,11 +50,11 @@ const interests = [
     gap: 10px;
     font-size: 22px;
     font-weight: 700;
-    color: #14532d;
-    margin: 0 0 20px;
+    color: var(--p-app-on-surface);
+    margin: 0 0 var(--p-space-5);
 }
 .section-title-icon {
-    color: #15803d;
+    color: var(--p-app-accent);
     font-size: 22px;
 }
 .interests-grid {
@@ -66,17 +66,17 @@ const interests = [
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 14px 16px;
+    padding: 14px var(--p-space-4);
     border-radius: 14px;
-    background: #f4faf5;
-    border: 1px solid #e3efe5;
-    color: #14532d;
+    background: var(--p-app-surface);
+    border: 1px solid var(--p-app-surface-border);
+    color: var(--p-app-on-surface);
     font-weight: 500;
 }
 .interest-item i {
-    color: #15803d;
+    color: var(--p-app-accent);
     font-size: 18px;
-    width: 20px;
+    width: var(--p-space-5);
     text-align: center;
 }
 @media (max-width: 768px) {

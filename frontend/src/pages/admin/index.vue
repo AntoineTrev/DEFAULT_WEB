@@ -94,17 +94,17 @@ async function refreshActive() {
 .admin-page {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: var(--p-space-5);
 }
 .admin-header {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 1rem;
+    gap: var(--p-space-4);
 }
 .admin-title {
-    margin: 0 0 0.25rem;
+    margin: 0 0 var(--p-space-1);
     font-size: 1.75rem;
 }
 .admin-subtitle {
@@ -115,6 +115,6 @@ async function refreshActive() {
 .admin-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--p-space-2);
 }
 </style>

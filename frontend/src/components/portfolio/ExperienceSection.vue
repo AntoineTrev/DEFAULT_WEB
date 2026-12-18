@@ -55,7 +55,7 @@ defineProps<{
 
 <style scoped>
 .section-block {
-    padding: 24px 0;
+    padding: var(--p-space-6) 0;
 }
 .section-title {
     display: flex;
@@ -63,11 +63,11 @@ defineProps<{
     gap: 10px;
     font-size: 22px;
     font-weight: 700;
-    color: #14532d;
-    margin: 0 0 20px;
+    color: var(--p-app-on-surface);
+    margin: 0 0 var(--p-space-5);
 }
 .section-title-icon {
-    color: #15803d;
+    color: var(--p-app-accent);
     font-size: 22px;
 }
 .timeline-list {
@@ -76,50 +76,50 @@ defineProps<{
 }
 .timeline-row {
     display: grid;
-    grid-template-columns: 130px 24px 1.2fr 1.6fr auto;
-    gap: 16px;
+    grid-template-columns: 130px var(--p-space-6) 1.2fr 1.6fr auto;
+    gap: var(--p-space-4);
     align-items: start;
     padding: 10px 0;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--p-app-accent-border);
 }
 .timeline-row:last-child {
     border-bottom: none;
 }
 .tl-date-tag {
     display: inline-block;
-    background: #e8f5e9;
-    color: #14532d;
+    background: var(--p-app-surface-muted);
+    color: var(--p-app-on-surface);
     font-size: 13px;
     font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 9999px;
+    padding: var(--p-space-1) 10px;
+    border-radius: var(--p-radius-full);
 }
 .tl-marker-col {
     display: flex;
     justify-content: center;
-    padding-top: 4px;
+    padding-top: var(--p-space-1);
 }
 .tl-dot {
-    width: 12px;
-    height: 12px;
-    background: #15803d;
+    width: var(--p-space-3);
+    height: var(--p-space-3);
+    background: var(--p-app-accent);
     border-radius: 50%;
-    box-shadow: 0 0 0 4px #bbf7d0;
+    box-shadow: 0 0 0 var(--p-space-1) var(--p-app-accent-border);
     display: block;
 }
 .tl-role {
     font-weight: 700;
     font-size: 14px;
-    color: #1f2937;
+    color: var(--p-app-on-surface);
 }
 .tl-company {
     font-size: 13px;
-    color: #15803d;
+    color: var(--p-app-accent);
     margin-top: 2px;
 }
 .tl-desc {
     font-size: 12.5px;
-    color: #4b5563;
+    color: var(--p-app-on-surface-muted);
     line-height: 1.5;
 }
 .tl-tags {
@@ -128,16 +128,16 @@ defineProps<{
     gap: 6px;
 }
 .tl-tag {
-    background: #e8f5e9;
-    color: #14532d;
-    font-size: 12px;
-    padding: 4px 8px;
-    border-radius: 9999px;
+    background: var(--p-app-surface-muted);
+    color: var(--p-app-on-surface);
+    font-size: var(--p-font-size-xs);
+    padding: var(--p-space-1) var(--p-space-2);
+    border-radius: var(--p-radius-full);
 }
 @media (max-width: 768px) {
     .timeline-row {
         grid-template-columns: 1fr;
-        gap: 8px;
+        gap: var(--p-space-2);
     }
     .tl-marker-col {
         display: none;

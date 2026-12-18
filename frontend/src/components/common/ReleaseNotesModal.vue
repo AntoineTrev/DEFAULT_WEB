@@ -62,11 +62,11 @@ defineExpose({ open })
 <style scoped lang="scss">
 .release-notes-dialog__description {
     color: var(--p-text-muted-color);
-    font-size: 0.875rem;
+    font-size: var(--p-font-size-sm);
 }
 
 .release-notes-dialog__empty {
-    padding: 1rem 0;
+    padding: var(--p-space-4) 0;
     color: var(--p-text-muted-color);
     font-style: italic;
     text-align: center;
@@ -80,23 +80,23 @@ defineExpose({ open })
 
 .release-notes-dialog__body {
     :deep(h1) {
-        margin: 0 0 0.5rem;
+        margin: 0 0 var(--p-space-2);
         color: var(--p-text-color);
-        font-size: 1.25rem;
+        font-size: var(--p-font-size-lg);
         font-weight: 600;
     }
 
     :deep(h2) {
-        margin: 0.75rem 0 0.25rem;
+        margin: var(--p-space-3) 0 var(--p-space-1);
         color: var(--p-text-color);
-        font-size: 1rem;
+        font-size: var(--p-font-size-base);
         font-weight: 600;
     }
 
     :deep(h3) {
-        margin: 0.5rem 0 0.25rem;
+        margin: var(--p-space-2) 0 var(--p-space-1);
         color: var(--p-text-muted-color);
-        font-size: 0.875rem;
+        font-size: var(--p-font-size-sm);
         font-weight: 600;
         letter-spacing: 0.03em;
         text-transform: uppercase;
@@ -109,12 +109,12 @@ defineExpose({ open })
     }
 
     :deep(ul) {
-        margin: 0.25rem 0;
-        padding-left: 1.25rem;
+        margin: var(--p-space-1) 0;
+        padding-left: var(--p-space-5);
     }
 
     :deep(li) {
-        margin: 0.25rem 0;
+        margin: var(--p-space-1) 0;
         color: var(--p-text-color);
         line-height: 1.5;
     }
@@ -125,7 +125,7 @@ defineExpose({ open })
 
     :deep(code) {
         padding: 0.1em 0.35em;
-        border-radius: 3px;
+        border-radius: var(--p-radius-sm);
         background: var(--p-surface-100);
         font-size: 0.85em;
     }

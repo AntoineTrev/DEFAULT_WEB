@@ -193,7 +193,7 @@ function logout(): void {
 .app-navbar__brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--p-space-2);
     color: var(--p-primary-color);
     font-size: 1.125rem;
     font-weight: 600;
@@ -220,7 +220,7 @@ function logout(): void {
 .app-navbar__user {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--p-space-2);
 }
 
 .app-navbar__username {
