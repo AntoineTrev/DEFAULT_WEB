@@ -248,7 +248,7 @@
             "email": "Email",
             "message": "Message",
             "namePlaceholder": "Votre nom",
-            "emailPlaceholder": "votre@email.com",
+            "emailPlaceholder": "votre\\@email.com",
             "messagePlaceholder": "Votre message…",
             "send": "Envoyer",
             "success": "Merci ! Votre message a bien été envoyé. Je vous répondrai dès que possible.",
