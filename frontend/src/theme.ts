@@ -22,9 +22,9 @@ export const Foret = definePreset(Aura, {
     semantic: {
         palette,
         primary: {
-            50: '{palette.ciel-creme}',
-            100: '{palette.horizon}',
-            200: '{palette.riviere}',
+            50: '#F5F8F6',
+            100: '#E6EFE9',
+            200: '#D5E5DA',
             300: '{palette.montagne-1}',
             400: '{palette.montagne-2}',
             500: '{palette.foret-1}',
@@ -63,11 +63,11 @@ export const Foret = definePreset(Aura, {
         // Role tokens: the portfolio keeps its white/cream look in light mode,
         // and flips to the ombre ramp in dark mode so no white surface remains.
         appPage: '{palette.ciel-blanc}',
-        appPageEnd: '{palette.ciel-creme}',
+        appPageEnd: '#F5F8F6',
         appSurface: '{palette.ciel-blanc}',
-        appSurfaceMuted: '{palette.ciel-creme}',
-        appSurfaceBorder: '{palette.ciel-creme}',
-        appAccentBorder: '{palette.horizon}',
+        appSurfaceMuted: '#F5F8F6',
+        appSurfaceBorder: '#E8EFEB',
+        appAccentBorder: '#D7E6DC',
         appOnSurface: '{palette.ombre-1}',
         appOnSurfaceMuted: '{palette.foret-3}',
         appAccent: '{palette.foret-1}',
@@ -99,6 +99,9 @@ export const Foret = definePreset(Aura, {
                     borderColor: '{palette.foret-3}',
                 },
                 primary: {
+                    50: '{palette.ciel-creme}',
+                    100: '{palette.horizon}',
+                    200: '{palette.riviere}',
                     color: '{palette.montagne-1}',
                     contrastColor: '{palette.ombre-3}',
                     hoverColor: '{palette.riviere}',
